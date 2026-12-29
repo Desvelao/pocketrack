@@ -1,0 +1,1054 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/">
+      
+      
+      
+        <link rel="next" href="USER_GUIDE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Pocketrack</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#server-manager" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Pocketrack" class="md-header__button md-logo" aria-label="Pocketrack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pocketrack
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to the dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to the dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to the light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to the light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Pocketrack" class="md-nav__button md-logo" aria-label="Pocketrack" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Pocketrack
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-docker-compose-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a Docker Compose project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-back-up-and-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update, back up and share
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotspots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotspots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#app-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release signing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="BUILD_IMAGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build an image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PHONE_TEST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phone test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="APP_STANDARDS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-docker-compose-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a Docker Compose project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-back-up-and-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update, back up and share
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotspots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotspots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#app-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        App parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-signing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release signing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="server-manager">Server manager<a class="headerlink" href="#server-manager" title="Permanent link">&para;</a></h1>
+<p>Turns an Android phone into a small server: the app starts and watches servers that run in
+<a href="https://termux.dev">Termux</a>, without root. It runs native servers and Docker Compose projects, and publishes them to
+other devices with QR codes over a hotspot. It is in development: the
+<a href="PHONE_TEST/">phone test</a> lists what a real phone still has to prove.</p>
+<ul>
+<li><code>app/</code>, <code>core/</code>: the Android app (Kotlin, Jetpack Compose, Material 3).</li>
+<li><code>agent/</code>: a Go program that the app installs in Termux. It runs the servers and only listens on <code>127.0.0.1</code>.</li>
+<li><code>docs/</code>: see <a href="BUILD_IMAGE/">Build an image for a phone</a> and <a href="PHONE_TEST/">Phone test</a>.</li>
+</ul>
+<p><strong>Using the app:</strong> read the <a href="USER_GUIDE/">user guide</a>.</p>
+<p>Everything builds inside Docker; nothing but Docker
+(and <code>make</code>) is needed on the host.</p>
+<h2 id="screenshots">Screenshots<a class="headerlink" href="#screenshots" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Servers</th>
+<th>A server and its log</th>
+<th>Publish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="The list of servers, with one running" src="images/servers.png" /></td>
+<td><img alt="A running server with its address and log" src="images/server-detail.png" /></td>
+<td><img alt="The QR code that devices scan to open the server" src="images/publish.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="install-the-app">Install the app<a class="headerlink" href="#install-the-app" title="Permanent link">&para;</a></h2>
+<p>You need a phone with a 64-bit ARM processor and Android 8 or later, and Termux from
+<a href="https://f-droid.org/packages/com.termux/">F-Droid</a> or its GitHub releases, not from Google Play.</p>
+<ol>
+<li>On the Releases page of this repository, download the <code>.apk</code> file of the newest release, and <code>SHA256SUMS</code>. The <code>.aab</code>
+   file is for app stores and <code>mapping.txt</code> for developers.</li>
+<li>Optional, on a PC, in the folder with both files: <code>sha256sum -c SHA256SUMS --ignore-missing</code> must say <code>OK</code> for the APK.</li>
+<li>Open the APK on the phone and allow your browser or file manager to install apps when Android asks.</li>
+<li>Open the app and follow the setup. The <a href="USER_GUIDE/">user guide</a> says what comes next.</li>
+</ol>
+<p><strong>Update:</strong> install the newer APK over the old one, then open the app: it installs its new agent into Termux. Servers and
+their data stay. Android refuses an APK that is older, or signed with another key, such as a debug build over a release.</p>
+<p><strong>Uninstall:</strong> stop your servers first, and make <a href="USER_GUIDE/#back-up-restore-and-share">backups</a> of what you want
+to keep. Removing the app does not remove anything in Termux. To remove that too, run in Termux:</p>
+<div class="highlight"><pre><span></span><code>~/phone-server-host/agent/agent<span class="w"> </span>stop
+</code></pre></div>
+<p>and then delete the folder <code>~/phone-server-host</code> with everything in it, which includes all servers and their saved data,
+or uninstall Termux. <code>proot-distro list</code> shows Linux distributions that servers used (<code>phone-...</code>).</p>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>image<span class="w">      </span><span class="c1"># build the dev image (once, and after Dockerfile changes)</span>
+make<span class="w"> </span>check<span class="w">      </span><span class="c1"># tests of the agent and the app, and lint</span>
+make<span class="w"> </span>dev<span class="w">        </span><span class="c1"># debug APK in dist/&lt;app&gt;-&lt;version&gt;-&lt;yyyymmddhhmm&gt;.apk (versionName `&lt;version&gt;-YYYYMMDDHHmm`, versionCode `yyMMddHH`)</span>
+make<span class="w"> </span>install<span class="w">    </span><span class="c1"># install on a device/emulator</span>
+make<span class="w"> </span>push-image<span class="w"> </span><span class="nv">FILE</span><span class="o">=</span>image.tar.gz<span class="w"> </span><span class="nv">CODE</span><span class="o">=</span>...<span class="w">  </span><span class="c1"># send an image to the app (Images → Receive from a PC)</span>
+make<span class="w"> </span>release<span class="w">    </span><span class="c1"># signed APK and AAB (needs signing, see below)</span>
+make<span class="w"> </span><span class="nb">help</span><span class="w">       </span><span class="c1"># every target</span>
+</code></pre></div>
+<p>CI runs the same targets with <code>RUN= AGENT_RUN="cd agent &amp;&amp;"</code> (no Docker wrapper).</p>
+<p>The containers run as your user. <code>make</code> passes it on; a direct <code>docker compose</code> command needs
+<code>env UID="$(id -u)" GID="$(id -g)"</code> in front if your user id is not 1000. If Docker caches made by an older version of
+this project give permission errors, remove the volumes with <code>docker compose down --volumes</code>; they are filled again.</p>
+<h2 id="add-a-server">Add a server<a class="headerlink" href="#add-a-server" title="Permanent link">&para;</a></h2>
+<p>Fill in the form in the app, or paste its text:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-server</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">My server</span>
+<span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native</span>
+<span class="nt">dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/my-server</span><span class="w">            </span><span class="c1"># optional; otherwise a folder of its own</span>
+<span class="nt">install</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"npm</span><span class="nv"> </span><span class="s">ci"</span><span class="p p-Indicator">]</span><span class="w">         </span><span class="c1"># optional; runs once, and again when it changes</span>
+<span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node server.js</span><span class="w">       </span><span class="c1"># gets PORT in its environment</span>
+<span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span><span class="w">                  </span><span class="c1"># 1024 or higher</span>
+<span class="nt">health</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/health</span><span class="w">             </span><span class="c1"># optional; otherwise only the port is checked</span>
+<span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp</span><span class="w">               </span><span class="c1"># udp for a server that only speaks UDP: it counts as running while its program runs</span>
+<span class="nt">data</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">save</span><span class="p p-Indicator">]</span><span class="w">                </span><span class="c1"># optional; with dir, what a backup saves from it</span>
+<span class="nt">env</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> MODE</span><span class="p">:</span><span class="w"> </span><span class="nv">fast</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">         </span><span class="c1"># values of names like *_PASSWORD or *_TOKEN are hidden in the log</span>
+</code></pre></div>
+<p>To run it inside a Linux distribution, use <code>runtime: distro</code> and, for example, <code>distro: debian:stable</code>. The first start
+downloads it. The server sees its folder as <code>/srv</code>; only what is there is kept when <code>install</code> or <code>distro</code> changes, and saved
+in a backup.</p>
+<h2 id="add-a-docker-compose-project">Add a Docker Compose project<a class="headerlink" href="#add-a-docker-compose-project" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Images</strong>: install Docker support (once, needs internet), then import the file made with <code>docker save</code>. It must be
+   for <code>linux/arm64</code>: see <a href="BUILD_IMAGE/">Build an image for a phone</a>.</li>
+<li><strong>Servers → Add a server → Compose</strong>: choose <code>compose.yaml</code> and, if there is one, <code>.env</code>. <strong>Check</strong> says what does not
+   fit a phone.</li>
+<li><strong>Publish server</strong>: choose how other devices connect and scan the QR codes with them.</li>
+</ol>
+<p>Docker ignores this optional block, which tells the app more:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">x-phone-host</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span><span class="w">                     </span><span class="c1"># the one that devices open; otherwise the app finds it</span>
+<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span><span class="w">                       </span><span class="c1"># otherwise the first port of that service</span>
+<span class="w">  </span><span class="nt">health</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/health</span><span class="w">                  </span><span class="c1"># otherwise only the port is checked</span>
+<span class="w">  </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">udp</span><span class="w">                    </span><span class="c1"># of port; otherwise what the ports of the file say</span>
+<span class="w">  </span><span class="nt">join</span><span class="p">:</span><span class="w"> </span><span class="s">"https://{host_ip}:8080"</span><span class="w">   </span><span class="c1"># otherwise http and the port</span>
+<span class="w">  </span><span class="nt">tls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volumes/data/config/tls</span><span class="w">     </span><span class="c1"># gets cert.pem and key.pem for the address of this phone</span>
+</code></pre></div>
+<p>What is different from Docker on a PC:</p>
+<ul>
+<li>Containers use the network of the phone directly. <code>443:8080</code> means 8080, ports below 1024 do not work, and a port for
+  <code>127.0.0.1</code> can be reached by other devices if the server listens on all addresses.</li>
+<li>Containers are not isolated: an image can read your other files in Termux.</li>
+<li>Images are never built, and never downloaded by themselves. Import each one from a file, a PC or a registry.</li>
+<li>Volumes are folders in <code>~/phone-server-host/projects/&lt;id&gt;/volumes</code>, and they survive a new image.</li>
+</ul>
+<h2 id="update-back-up-and-share">Update, back up and share<a class="headerlink" href="#update-back-up-and-share" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Newer build</strong>: import an image with the same name, then <strong>Replace and restart</strong>. <strong>Images → Roll back</strong> returns to the
+  older build, but not to older data.</li>
+<li><strong>Backup</strong>: the files, settings and saved data of one server, encrypted with your password. On a PC:
+  <code>age -d my-server.backup.age | tar -xz</code>. A native server with a <code>dir</code> of its own only saves the folders in <code>data</code>.
+  <strong>Images are not in it</strong>: keep the file that you imported an image from, or know where it comes from, and import it
+  again on a new phone. Without it, a Compose server cannot start there.</li>
+<li><strong>Bundle</strong>: the Compose files and the image, for other people. Values of variables such as <code>*_PASSWORD</code> are left out.</li>
+<li><strong>Git</strong>: gets a repository with a <code>compose.yaml</code>. Updating keeps <code>.env</code>, saved data and the files that you changed.</li>
+</ul>
+<h2 id="hotspots">Hotspots<a class="headerlink" href="#hotspots" title="Permanent link">&para;</a></h2>
+<p>Android decides what an app may do:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phone hotspot</th>
+<th>App hotspot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name and password</td>
+<td>Yours. Type them once, because apps cannot read them</td>
+<td>Android chooses. You can from Android 16 QPR2</td>
+</tr>
+<tr>
+<td>Hidden network</td>
+<td>A switch, for the QR code</td>
+<td>Shown, but no app can change it</td>
+</tr>
+<tr>
+<td>2.4 or 5 GHz</td>
+<td>In the settings of Android</td>
+<td>From Android 16</td>
+</tr>
+</tbody>
+</table>
+<p>If other devices do not find the app hotspot, scan its QR code, or use the phone hotspot.</p>
+<h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
+<p>The Markdown files of the repository are also a site with navigation and search (<code>mkdocs.yml</code>).</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>docs-serve<span class="w">   </span><span class="c1"># browse it at http://127.0.0.1:8000; it reloads when a file changes. DOCS_PORT changes the port</span>
+make<span class="w"> </span>docs<span class="w">         </span><span class="c1"># build it into build/docs-site, and fail on a broken link</span>
+</code></pre></div>
+<p>A new page goes into <code>docs/</code> and into <code>nav</code> in <code>mkdocs.yml</code>. After a change in <code>tools/docs/</code>, run <code>make image</code>.</p>
+<p>Every final release publishes its documentation with <a href="https://github.com/jimporter/mike">mike</a> into the <code>gh-pages</code>
+branch (pre-releases do not). There is one version for each <code>x.y</code>, which a patch release replaces, and <code>latest</code> is the
+newest. To put the site online, once after the first release: <strong>Settings → Pages → Deploy from a branch → <code>gh-pages</code></strong>.
+Everybody can then read it, also the phone test.</p>
+<h2 id="app-parameters">App parameters<a class="headerlink" href="#app-parameters" title="Permanent link">&para;</a></h2>
+<p>The name, id and URL are build parameters. Precedence: <code>-P</code> Gradle property, then environment variable, then the
+tracked <code>app.properties</code>, then the default in <code>app/build.gradle.kts</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th><code>app.properties</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_NAME</code></td>
+<td>see <code>app.properties</code></td>
+</tr>
+<tr>
+<td><code>APP_ID</code></td>
+<td>see <code>app.properties</code></td>
+</tr>
+<tr>
+<td><code>APP_URL</code></td>
+<td>see <code>app.properties</code>; if empty, About shows no link</td>
+</tr>
+<tr>
+<td><code>APP_VERSION_NAME</code> / <code>APP_VERSION_CODE</code></td>
+<td>not set (the release workflow sets them; defaults <code>0.1.0</code> / <code>1</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nv">APP_NAME</span><span class="o">=</span><span class="s2">"My App"</span><span class="w"> </span><span class="nv">APP_ID</span><span class="o">=</span>com.example.myapp<span class="w"> </span>make<span class="w"> </span>dev
+</code></pre></div>
+<p><code>make dev</code> and <code>make install</code> set their own version: <code>&lt;version&gt;-&lt;stamp&gt;</code>, where the version is <code>APP_VERSION_NAME</code> or
+else the latest release in <code>CHANGELOG.md</code>. The version code comes from the stamp, so <code>APP_VERSION_CODE</code> is ignored.</p>
+<h2 id="release-signing">Release signing<a class="headerlink" href="#release-signing" title="Permanent link">&para;</a></h2>
+<p>Create a keystore inside the container (kept out of git) and <code>keystore.properties</code>. Do this once: the commands refuse
+to run if one of the two files exists.</p>
+<div class="highlight"><pre><span></span><code>env<span class="w"> </span><span class="nv">UID</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="nv">GID</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2">"</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>dev<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
+<span class="s1">  set -e</span>
+<span class="s1">  if [ -e release.jks ] || [ -e keystore.properties ]; then</span>
+<span class="s1">    echo "release.jks or keystore.properties exists already. Nothing was changed." &gt;&amp;2; exit 1</span>
+<span class="s1">  fi</span>
+<span class="s1">  PW=$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 24)</span>
+<span class="s1">  keytool -genkeypair -keystore release.jks -alias release -keyalg RSA -keysize 4096 -validity 10000 \</span>
+<span class="s1">    -dname "CN=Release" -storepass "$PW" -keypass "$PW"</span>
+<span class="s1">  printf "storeFile=release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n" "$PW" "$PW" &gt; keystore.properties'</span>
+</code></pre></div>
+<p>Or pass <code>SIGNING_KEYSTORE</code>, <code>SIGNING_STORE_PASSWORD</code>, <code>SIGNING_KEY_ALIAS</code>, <code>SIGNING_KEY_PASSWORD</code> as environment
+variables. A release build without signing details fails on purpose. Back up the keystore: losing it means you
+cannot update an installed app.</p>
+<h2 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h2>
+<p><code>.github/workflows/release.yml</code> tests, signs and builds the app on GitHub, publishes a GitHub Release and then the
+<a href="#documentation">documentation</a> of that version.</p>
+<ol>
+<li>Add repository secrets: <code>SIGNING_KEYSTORE_BASE64</code> (<code>base64 -w0 release.jks</code>), <code>SIGNING_STORE_PASSWORD</code>,
+   <code>SIGNING_KEY_ALIAS</code>, <code>SIGNING_KEY_PASSWORD</code>.</li>
+<li>Move the <code>Unreleased</code> entries in <code>CHANGELOG.md</code> under a new <code>## [x.y.z] - date</code> heading.</li>
+<li>Tag and push: <code>git tag v1.2.3 &amp;&amp; git push origin v1.2.3</code>. Pre-release tags (<code>v1.2.3-rc.1</code>, <code>-beta.N</code>, <code>-alpha.N</code>)
+   create a GitHub pre-release.</li>
+</ol>
+<p>Release tags use <code>versionCode = major*1000000 + minor*10000 + patch*100 + stage</code> and <code>versionName</code> <code>1.2.3+&lt;sha&gt;</code>. The
+stage is 1-29 for <code>alpha.1</code>-<code>alpha.29</code>, 31-59 for <code>beta.1</code>-<code>beta.29</code>, 61-98 for <code>rc.1</code>-<code>rc.38</code> and 99 for the release,
+so each step can be installed over the one before. <code>minor</code> and <code>patch</code> go up to 99.
+<code>make release</code> and a workflow started by hand take the latest release in <code>CHANGELOG.md</code> and its code, so their builds can
+be installed over a published release. <code>tools/version-code.sh</code> computes the code.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.copy", "navigation.sections"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
