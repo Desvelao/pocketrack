@@ -96,7 +96,7 @@ gradle.taskGraph.whenReady {
 
 // An app without the agent would build, but could not set up any phone.
 gradle.taskGraph.whenReady {
-    val packaging = allTasks.any { it.path.matches(Regex(":app:(package|bundle)(Debug|Release).*")) }
+    val packaging = allTasks.any { it.path.matches(Regex(":app:(package|bundle)(Debug|Release)")) }
     if (packaging && !rootProject.file("agent/dist/assets/main/agent-arm64-v8a").exists()) {
         throw GradleException("The agent is missing: run `make agent` first (make dev, install and release do it).")
     }
