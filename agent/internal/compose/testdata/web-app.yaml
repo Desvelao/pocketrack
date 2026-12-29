@@ -1,0 +1,70 @@
+# Web app 0.1.0: docker compose up -d, then open http://localhost:8080
+# Settings go into a file called .env beside this one. See https://example.com/docs/latest/server/
+name: web-app
+
+services:
+  web:
+    image: web-app:0.1.0
+    ports:
+      # 127.0.0.1 is this computer only; BIND_ADDRESS=0.0.0.0 lets others connect.
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+      # The administration panel, if server.yaml has an administrator.
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${ADMIN_PORT:-8081}:8081"
+    environment:
+      # Decides when a new day begins, for the statistics and the backups.
+      TZ: ${TIME_ZONE:-Etc/UTC}
+      # The address of a web server in front, if there is one.
+      GATEWAYS: ${GATEWAYS:-${SITE_ADDRESS:+https}}
+      # Of the file with the accounts. Empty: the server makes one. See https://example.com/docs/latest/database/
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-}
+      DATABASE_PASSWORD_BEFORE: ${DATABASE_PASSWORD_BEFORE:-}
+      # PostgreSQL instead of the file with the accounts.
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      # Accounts, settings and backups
+      - data:/data
+    restart: unless-stopped
+
+  # HTTPS, if .env says so: COMPOSE_PROFILES=https and SITE_ADDRESS=app.example.com. See https://example.com/docs/latest/https/
+  # A public name gets a certificate by itself. Without one: SITE_TLS=tls internal
+  # With your own files in ./tls: SITE_TLS=tls /tls/cert.pem /tls/key.pem
+  https:
+    image: caddy:2-alpine
+    profiles: [https]
+    ports:
+      - "${HTTPS_BIND_ADDRESS:-0.0.0.0}:${HTTP_PORT:-80}:80"
+      - "${HTTPS_BIND_ADDRESS:-0.0.0.0}:${HTTPS_PORT:-443}:443"
+    # Here rather than below: only then does a change in .env count with the next "up".
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+      SITE_TLS: ${SITE_TLS:-}
+    configs:
+      - source: caddy
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - ./tls:/tls:ro
+      - certificates:/data
+    depends_on: [web]
+    restart: unless-stopped
+
+configs:
+  caddy:
+    content: |
+      {
+        # Nothing about visitors is written down.
+        log default {
+          level ERROR
+        }
+        admin off
+        skip_install_trust
+        # Browsers do not say which name they want if the address is a number.
+        default_sni "{$$SITE_ADDRESS}"
+      }
+      {$$SITE_ADDRESS} {
+        {$$SITE_TLS}
+        reverse_proxy web:8080
+      }
+
+volumes:
+  data:
+  certificates:

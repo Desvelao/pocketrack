@@ -1,0 +1,51 @@
+services:
+  dev:
+    build: .
+    image: android-dev
+    user: "${UID:-1000}:${GID:-1000}"
+    network_mode: host          # lets the container's adb reach a host emulator (Linux only)
+    environment:
+      - HOME=/gradle
+      # App parameters (all optional; neutral defaults live in the Gradle build)
+      - APP_NAME
+      - APP_ID
+      - APP_URL
+      - APP_VERSION_NAME
+      - APP_VERSION_CODE
+      - SIGNING_KEYSTORE
+      - SIGNING_STORE_PASSWORD
+      - SIGNING_KEY_ALIAS
+      - SIGNING_KEY_PASSWORD
+    volumes:
+      - .:/workspace
+      - gradle-cache:/gradle
+
+  # Builds and tests the agent (agent/), the Go program that the app installs in Termux.
+  agent:
+    image: golang:1.27.5-bookworm
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace/agent
+    network_mode: host
+    environment:
+      - HOME=/tmp
+      - GOCACHE=/go/cache
+      - GOFLAGS=-buildvcs=false
+    volumes:
+      - .:/workspace
+      - go-cache:/go
+
+  # Builds and serves the documentation site (mkdocs.yml).
+  docs:
+    build: tools/docs
+    image: android-docs
+    user: "${UID:-1000}:${GID:-1000}"
+    network_mode: host
+    environment:
+      - HOME=/tmp
+      - APP_NAME
+      - DOCS_SITE_URL
+    volumes:
+      - .:/workspace
+volumes:
+  gradle-cache:
+  go-cache:

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the certificate that the user shares with other devices. -->
+<paths>
+    <cache-path
+        name="shared"
+        path="shared/" />
+</paths>

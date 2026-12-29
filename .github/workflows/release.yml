@@ -1,0 +1,219 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+# Only the job that publishes may write.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      is_release: ${{ steps.version.outputs.is_release }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      file_name: ${{ steps.version.outputs.file_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: agent/go.mod
+          cache-dependency-path: agent/go.sum
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+
+      - name: Compute version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="${GITHUB_SHA::7}"
+          is_release=false
+          prerelease=false
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}"
+            re='^v([0-9]+)\.([0-9]+)\.([0-9]+)(-(alpha|beta|rc)\.[0-9]+)?$'
+            if [[ ! "$tag" =~ $re ]]; then
+              echo "::error::Tag '$tag' must look like v1.2.3, v1.2.3-rc.1, v1.2.3-beta.1 or v1.2.3-alpha.1"
+              exit 1
+            fi
+            is_release=true
+            major="${BASH_REMATCH[1]}"; minor="${BASH_REMATCH[2]}"; patch="${BASH_REMATCH[3]}"
+            [[ -n "${BASH_REMATCH[4]}" ]] && prerelease=true
+            base="${major}.${minor}.${patch}"
+            plain="${tag#v}"
+            name="${plain}+${sha}"
+            code=$(./tools/version-code.sh "$plain")
+            # The changelog must describe this release (exact version, or the x.y.z it belongs to).
+            heading=""
+            for h in "$plain" "$base"; do
+              if grep -qE "^## \[${h//./\\.}\]" CHANGELOG.md; then heading="$h"; break; fi
+            done
+            if [[ -z "$heading" ]]; then
+              echo "::error::CHANGELOG.md has no '## [$plain]' or '## [$base]' section"
+              exit 1
+            fi
+            echo "changelog_heading=$heading" >> "$GITHUB_OUTPUT"
+          else
+            base=$(grep -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | head -n1 | tr -d '#[ ' || true)
+            base="${base:-0.0.0}"
+            name="${base}-dev+${sha}"
+            # The code of the latest release, so that this build can be installed over it.
+            code=$(./tools/version-code.sh "$base")
+          fi
+          echo "is_release=$is_release" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "file_name=${name//+/-}" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Version name: $name, version code: $code"
+
+      # Before anything is published: the docs job would fail only after the release is out.
+      - name: Build the documentation
+        run: |
+          pip install --require-hashes -r tools/docs/requirements.txt
+          make docs DOCS_RUN=
+
+      - name: Test and lint
+        run: make check RUN= AGENT_RUN="cd agent &&"
+
+      - name: Restore signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::error::Secret SIGNING_KEYSTORE_BASE64 is not set (see README, Releases)"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK and AAB
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          APP_VERSION_NAME: ${{ steps.version.outputs.name }}
+          APP_VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: make release RUN= AGENT_RUN="cd agent &&"
+
+      - name: Collect artifacts
+        env:
+          FILE_NAME: ${{ steps.version.outputs.file_name }}
+          APP_SLUG: ${{ github.event.repository.name }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/${APP_SLUG}-${FILE_NAME}.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "dist/${APP_SLUG}-${FILE_NAME}.aab"
+          cp app/build/outputs/mapping/release/mapping.txt "dist/${APP_SLUG}-${FILE_NAME}-mapping.txt"
+          rm -f "$RUNNER_TEMP/release.jks"
+          cp docs/USER_GUIDE.md "dist/${APP_SLUG}-${FILE_NAME}-user-guide.md"
+          # Checksums of every file above, published as an asset so downloads can be verified (README, Install the app).
+          (cd dist && sha256sum -- * > "$RUNNER_TEMP/SHA256SUMS")
+          mv "$RUNNER_TEMP/SHA256SUMS" dist/SHA256SUMS
+          cat dist/SHA256SUMS
+
+      - name: Extract release notes
+        if: steps.version.outputs.is_release == 'true'
+        env:
+          HEADING: ${{ steps.version.outputs.changelog_heading }}
+        run: |
+          awk -v h="## [${HEADING}]" '
+            index($0, h) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::The CHANGELOG section for $HEADING is empty"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ github.event.repository.name }}-${{ steps.version.outputs.file_name }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Keep the release notes
+        if: steps.version.outputs.is_release == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+
+  # A job of its own: it may write, and runs nothing of the project, no tools of the build and no signing secrets.
+  publish:
+    needs: build
+    if: needs.build.outputs.is_release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ github.event.repository.name }}-${{ needs.build.outputs.file_name }}
+          path: dist
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-notes
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: release-notes.md
+          prerelease: ${{ needs.build.outputs.prerelease == 'true' }}
+          files: dist/*
+
+  # The documentation site of this version, in the gh-pages branch. Final releases only. No signing secrets here.
+  docs:
+    needs: [build, publish]
+    if: needs.build.outputs.is_release == 'true' && needs.build.outputs.prerelease == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # All releases write the same branch, one at a time.
+    concurrency:
+      group: docs-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+
+      - name: Publish the documentation
+        env:
+          DOCS_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          set -euo pipefail
+          pip install --require-hashes -r tools/docs/requirements.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          make docs-release DOCS_RUN= VERSION="${GITHUB_REF_NAME#v}"

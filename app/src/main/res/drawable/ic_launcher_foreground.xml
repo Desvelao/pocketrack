@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A server with a play button. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Scaled so that the corners stay inside the adaptive-icon safe zone. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.94"
+        android:scaleY="0.94">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M36,27h36a8,8 0 0 1 8,8v6a8,8 0 0 1 -8,8h-36a8,8 0 0 1 -8,-8v-6a8,8 0 0 1 8,-8z" />
+        <path
+            android:fillColor="#FFFFD23F"
+            android:pathData="M36,55h36a8,8 0 0 1 8,8v11a8,8 0 0 1 -8,8h-36a8,8 0 0 1 -8,-8v-11a8,8 0 0 1 8,-8z" />
+        <path
+            android:fillColor="#FF2440E0"
+            android:pathData="M39,38m-4,0a4,4 0 1 0 8,0a4,4 0 1 0 -8,0z" />
+        <path
+            android:fillColor="#FF2440E0"
+            android:pathData="M52,36h16a2,2 0 0 1 0,4h-16a2,2 0 0 1 0,-4z" />
+        <path
+            android:fillColor="#FF141A4A"
+            android:pathData="M48,60.5v16l15,-8z" />
+    </group>
+</vector>

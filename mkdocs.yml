@@ -1,0 +1,72 @@
+# The documentation site: make docs, make docs-serve. README, Documentation says how releases publish it.
+# The name of the app comes from app.properties, through the Makefile.
+site_name: !ENV [APP_NAME, "Documentation"]
+site_url: !ENV [DOCS_SITE_URL, ""]
+docs_dir: docs
+site_dir: build/docs-site
+exclude_docs: |
+  licenses/
+
+# README.md and CHANGELOG.md are outside docs_dir: the hook adds them.
+hooks:
+  - tools/docs/hooks.py
+watch:
+  - README.md
+  - CHANGELOG.md
+
+nav:
+  - Home: index.md
+  - User guide: USER_GUIDE.md
+  - Build an image: BUILD_IMAGE.md
+  - Changelog: CHANGELOG.md
+  - Development:
+      - Phone test: PHONE_TEST.md
+      - App standards: APP_STANDARDS.md
+
+theme:
+  name: material
+  font: false # no requests to Google Fonts
+  features:
+    - content.code.copy
+    - navigation.sections
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+
+plugins:
+  - search
+
+extra:
+  version:
+    provider: mike
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      # The anchors of GitHub, so that one link works in both places.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn

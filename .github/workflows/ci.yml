@@ -1,0 +1,71 @@
+name: CI
+
+# The checks of every change. It has no secrets and may not write anything, so it is safe for pull requests from forks.
+on:
+  push:
+    branches: ["**"] # tags are built by release.yml
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: agent/go.mod
+          cache-dependency-path: agent/go.sum
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+
+      # A broken link or anchor fails the check.
+      - name: Build the documentation
+        run: |
+          pip install --require-hashes -r tools/docs/requirements.txt
+          make docs DOCS_RUN=
+
+      # Fails if the agent calls something with a known vulnerability. Gradle dependencies are Dependabot's job.
+      - name: Check the agent for known vulnerabilities
+        working-directory: agent
+        env:
+          GOOS: android
+          GOARCH: arm64
+          CGO_ENABLED: "0"
+        run: |
+          env -u GOOS -u GOARCH go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          "$(go env GOPATH)/bin/govulncheck" ./...
+
+      - name: Test and lint
+        run: make check RUN= AGENT_RUN="cd agent &&"
+
+      # A release build also has to work. It is signed with a key that is made here and thrown away, and not kept.
+      - name: Build release APK and AAB with a throwaway key
+        env:
+          SIGNING_KEYSTORE: ${{ runner.temp }}/ci.jks
+          SIGNING_STORE_PASSWORD: throwaway
+          SIGNING_KEY_ALIAS: ci
+          SIGNING_KEY_PASSWORD: throwaway
+        run: |
+          keytool -genkeypair -keystore "$SIGNING_KEYSTORE" -storepass "$SIGNING_STORE_PASSWORD" \
+            -keypass "$SIGNING_KEY_PASSWORD" -alias "$SIGNING_KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 1 -dname CN=ci
+          make release RUN= AGENT_RUN="cd agent &&"
