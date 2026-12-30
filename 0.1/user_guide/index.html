@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/USER_GUIDE/">
+        <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/user_guide/">
       
       
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../BUILD_IMAGE/">
+        <link rel="next" href="../build_image/">
       
       
         
@@ -341,6 +341,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#add-a-server" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-files-in-termux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files in Termux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uninstall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#problems" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -465,7 +498,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../BUILD_IMAGE/" class="md-nav__link">
+      <a href="../build_image/" class="md-nav__link">
         
   
   
@@ -571,7 +604,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../PHONE_TEST/" class="md-nav__link">
+      <a href="../phone_test/" class="md-nav__link">
         
   
   
@@ -599,7 +632,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../APP_STANDARDS/" class="md-nav__link">
+      <a href="../app_standards/" class="md-nav__link">
         
   
   
@@ -669,6 +702,17 @@
     <span class="md-ellipsis">
       
         First setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
       
     </span>
   </a>
@@ -753,6 +797,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-files-in-termux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files in Termux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uninstall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#problems" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -830,6 +896,27 @@ in <a href="https://termux.dev">Termux</a>, without root. Installing and updatin
 <li><strong>Run a test server</strong>.</li>
 </ol>
 <p><strong>Settings → Setup</strong> runs the steps again at any time.</p>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
+<p>The <strong>Status</strong> tab shows each thing that servers need, and has a button to check or redo it:</p>
+<ul>
+<li><strong>Power</strong>: <strong>Turn off</strong> when you do not use your servers, to save the battery. It stops publishing, every server and
+  the agent, and releases the wake lock. The app then does not start Termux by itself. <strong>Turn on</strong> starts the agent and
+  the servers that were on. Termux can stay open if you have a terminal in it.</li>
+<li><strong>Agent</strong>: its version, how long it has run and the free space. <strong>Wake the agent</strong> starts one that does not answer.
+  <strong>Install again</strong> replaces it with the one of the app; your servers keep running. <strong>Stop the agent</strong> ends it alone:
+  servers that are on go on, and Termux takes the wake lock so that Android does not end them. Nothing restarts a server
+  that fails, and the app cannot show or control them until you press <strong>Start the agent</strong>. Do not release the wake lock
+  from the notification of Termux meanwhile.</li>
+<li><strong>Wake lock</strong>: <strong>Keep awake</strong> stops the phone from sleeping, so that servers go on with the screen off. <strong>Let sleep</strong>
+  releases it, which saves battery, but Android may then pause your servers. Android does not let apps check the lock:
+  the notification of Termux shows "wake lock held". The agent takes it again each time it starts, unless
+  you turn on <strong>Settings → Remember "Let sleep"</strong>: then it starts without the lock until you press <strong>Keep awake</strong>. While Android limits the battery use of Termux,
+  Termux may ask to run in the background when it takes the lock.</li>
+<li><strong>Termux, permission, commands, battery limits and child processes</strong>: the steps of the setup, one by one. Android does
+  not let apps check the child processes, so the app only remembers that you confirmed them.</li>
+<li><strong>Test server</strong>: starts a small server, checks that it answers and removes it.</li>
+<li><strong>Docker support</strong>: whether it is installed. It is only needed for Docker images.</li>
+</ul>
 <p><img alt="Settings, with setup, storage, agent, theme and language" src="../images/settings.png" /></p>
 <h2 id="add-a-server">Add a server<a class="headerlink" href="#add-a-server" title="Permanent link">&para;</a></h2>
 <p><img alt="The form to add a server, with a name, a start command and a port" src="../images/add-server.png" /></p>
@@ -846,7 +933,7 @@ in <a href="https://termux.dev">Termux</a>, without root. Installing and updatin
 <ol>
 <li><strong>Images → Install</strong> Docker support. This needs internet once.</li>
 <li>Get the image onto the phone, in one of these ways:<ul>
-<li><strong>Import a file</strong> made with <code>docker save</code> for <code>linux/arm64</code> (<a href="../BUILD_IMAGE/">how to build one</a>). Sharing the file
+<li><strong>Import a file</strong> made with <code>docker save</code> for <code>linux/arm64</code> (<a href="../build_image/">how to build one</a>). Sharing the file
   to this app from another app does the same.</li>
 <li><strong>Download from a registry</strong>.</li>
 <li><strong>Receive from a PC</strong>, with the code that the app shows.</li>
@@ -931,7 +1018,9 @@ you are publishing, and a second one with sound says if something is wrong.</p>
 <h2 id="change-and-update">Change and update<a class="headerlink" href="#change-and-update" title="Permanent link">&para;</a></h2>
 <p><img alt="A running server, with its buttons, address and log" src="../images/server-detail.png" /></p>
 <ul>
-<li><strong>Edit settings</strong> or <strong>Edit files</strong> appear when the server is stopped. Changes count from the next start.</li>
+<li><strong>Edit settings</strong> or <strong>Edit files</strong> appear when the server is stopped. Changes count from the next start.
+  The editors colour YAML, <code>.env</code>, shell, Dockerfile, JSON and <code>.conf</code>, <code>.cfg</code>, <code>.ini</code>, <code>.toml</code> or <code>.properties</code>
+  files. Other files, and texts over 16 KB, are shown plain.</li>
 <li>A newer build: import an image with the same name, then <strong>Replace and restart</strong>. <strong>Images → Roll back</strong> goes back to the
   older build, but data that the newer one changed stays changed.</li>
 <li>A project from Git: <strong>Get the newest version</strong>. Your <code>.env</code>, saved data and the files that you changed stay.</li>
@@ -949,6 +1038,73 @@ you are publishing, and a second one with sound says if something is wrong.</p>
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h2>
 <p><strong>Settings → Storage</strong> shows what each server needs and removes images and containers that no server uses. <strong>Remove
 server</strong> deletes its settings, log and saved data for good.</p>
+<h2 id="the-files-in-termux">The files in Termux<a class="headerlink" href="#the-files-in-termux" title="Permanent link">&para;</a></h2>
+<p>The agent, your servers and their data are in a folder in the home of Termux that is named after the app, in lowercase
+and with <code>-</code> for spaces. It is written <code>~/&lt;app-name&gt;</code> here. In Termux, <code>~/&lt;app-name&gt;/manage.sh</code> manages it:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manage.sh status</code></td>
+<td>Says whether the agent runs, with its version, uptime and free space</td>
+</tr>
+<tr>
+<td><code>manage.sh logs</code></td>
+<td>Shows the end of the log of the agent</td>
+</tr>
+<tr>
+<td><code>manage.sh stop</code></td>
+<td>Stops all servers and the agent, and lets the phone sleep</td>
+</tr>
+<tr>
+<td><code>manage.sh uninstall</code></td>
+<td>Deletes everything in the folder, after you type <code>yes</code></td>
+</tr>
+<tr>
+<td><code>manage.sh uninstall --keep-data</code></td>
+<td>Removes the agent, and keeps servers, images and data</td>
+</tr>
+</tbody>
+</table>
+<p>The app starts the agent again when you open it.</p>
+<p>The app keeps Docker images and containers in a folder of its own. To look at them with udocker in Termux, name that
+folder:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">UDOCKER_DIR</span><span class="o">=</span>~/&lt;app-name&gt;/udocker<span class="w"> </span>udocker<span class="w"> </span>ps
+</code></pre></div>
+<p>Without <code>UDOCKER_DIR</code>, udocker uses another folder, <code>~/.udocker</code> by default, and may try to download its tools again.
+Remove images and containers from the app, not by hand.</p>
+<p><strong>Coming from version 0.1.0:</strong> its files are in <code>~/phone-server-host</code>. Make backups before you update. The new version
+stops the servers there and leaves the files: restore your backups, then delete the folder if you no longer need it.</p>
+<h2 id="uninstall">Uninstall<a class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h2>
+<p>Removing the app does not remove anything in Termux: the agent and your servers stay, and can go on running. To remove
+everything, do these steps in order.</p>
+<ol>
+<li>Make <a href="#back-up-restore-and-share">backups</a> of what you want to keep, and copy them off the phone.</li>
+<li>Uninstall the app in Android.</li>
+<li>
+<p>In Termux, run the script and type <code>yes</code>. <strong>This deletes all servers, images, certificates and saved data, and cannot
+   be undone.</strong></p>
+<div class="highlight"><pre><span></span><code>~/&lt;app-name&gt;/manage.sh<span class="w"> </span>uninstall
+</code></pre></div>
+</li>
+</ol>
+<p>What can be left, to remove if you want:</p>
+<ul>
+<li>The folder <code>~/phone-server-host</code> of version 0.1.0.</li>
+<li>Programs that the app installed for Docker images, Git and distributions, if nothing else of yours uses them:
+  <code>pkg uninstall udocker proot-distro python git</code>.</li>
+<li>Programs that the install commands of your servers added, and server folders that you set with <code>dir</code> outside
+  the folder of the app.</li>
+<li>The line <code>allow-external-apps=true</code> in <code>~/.termux/termux.properties</code>.</li>
+<li>The settings changed during setup: the battery limits of Termux and the child processes. On Android 12 and 13, from a
+  PC: <code>adb shell settings delete global settings_enable_monitor_phantom_procs</code>.</li>
+</ul>
+<p>Uninstalling Termux instead removes everything inside it, including files that have nothing to do with this app.</p>
 <h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -958,6 +1114,10 @@ server</strong> deletes its settings, log and saved data for good.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Something from the setup stopped working</td>
+<td>Open the <strong>Status</strong> tab: it says what, and has a button for it</td>
+</tr>
 <tr>
 <td>The agent does not answer</td>
 <td>Tap <strong>Wake the agent</strong>. If it fails, open Termux once, then try again</td>
@@ -1001,7 +1161,7 @@ server</strong> deletes its settings, log and saved data for good.</p>
 <p><strong>What stays on the phone:</strong> the name and password of hotspots that you type or choose, and the secret that the app and
 the agent share (in the app); your servers with their settings, logs and saved data, registry accounts and the
 certificates (in Termux). Logs can hold names and addresses of users. Removing a server deletes its data and log, and
-removing the app does not remove what is in Termux (see the <a href="../#install-the-app">README</a>).</p>
+removing the app does not remove what is in Termux (see <a href="#uninstall">Uninstall</a>).</p>
 <p><strong>What goes over the internet, only when you ask for it or install something:</strong> image registries, Git servers, Linux
 distributions and the package mirrors of Termux see the address of your connection and what you ask for. Downloading from
 a registry uses Google's name server (8.8.8.8) if Termux has none set.</p>
@@ -1010,7 +1170,8 @@ bundles that you give away contain what the app lists before you save them.</p>
 <h2 id="report-a-problem">Report a problem<a class="headerlink" href="#report-a-problem" title="Permanent link">&para;</a></h2>
 <p>Open an issue in the repository where you got the app. Add the model of the phone, the Android version, the version of
 the app (bottom of <strong>Settings</strong>), the message, and the log of the server. The end of the log of the agent is in Termux:
-<code>tail -n 40 ~/phone-server-host/agent/agent.log</code>. Read what you send: logs can have names and addresses in them.</p>
+<code>tail -n 40 ~/&lt;app-name&gt;/agent/agent.log</code>. <code>~/&lt;app-name&gt;/agent/agent status</code> says whether it runs, with its
+version, uptime and free space. Read what you send: logs can have names and addresses in them.</p>
 
 
 

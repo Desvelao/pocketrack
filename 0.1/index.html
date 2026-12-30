@@ -12,7 +12,7 @@
       
       
       
-        <link rel="next" href="USER_GUIDE/">
+        <link rel="next" href="user_guide/">
       
       
         
@@ -425,7 +425,7 @@
   
   
     <li class="md-nav__item">
-      <a href="USER_GUIDE/" class="md-nav__link">
+      <a href="user_guide/" class="md-nav__link">
         
   
   
@@ -452,7 +452,7 @@
   
   
     <li class="md-nav__item">
-      <a href="BUILD_IMAGE/" class="md-nav__link">
+      <a href="build_image/" class="md-nav__link">
         
   
   
@@ -558,7 +558,7 @@
   
   
     <li class="md-nav__item">
-      <a href="PHONE_TEST/" class="md-nav__link">
+      <a href="phone_test/" class="md-nav__link">
         
   
   
@@ -586,7 +586,7 @@
   
   
     <li class="md-nav__item">
-      <a href="APP_STANDARDS/" class="md-nav__link">
+      <a href="app_standards/" class="md-nav__link">
         
   
   
@@ -782,13 +782,13 @@
 <p>Turns an Android phone into a small server: the app starts and watches servers that run in
 <a href="https://termux.dev">Termux</a>, without root. It runs native servers and Docker Compose projects, and publishes them to
 other devices with QR codes over a hotspot. It is in development: the
-<a href="PHONE_TEST/">phone test</a> lists what a real phone still has to prove.</p>
+<a href="phone_test/">phone test</a> lists what a real phone still has to prove.</p>
 <ul>
 <li><code>app/</code>, <code>core/</code>: the Android app (Kotlin, Jetpack Compose, Material 3).</li>
 <li><code>agent/</code>: a Go program that the app installs in Termux. It runs the servers and only listens on <code>127.0.0.1</code>.</li>
-<li><code>docs/</code>: see <a href="BUILD_IMAGE/">Build an image for a phone</a> and <a href="PHONE_TEST/">Phone test</a>.</li>
+<li><code>docs/</code>: see <a href="build_image/">Build an image for a phone</a> and <a href="phone_test/">Phone test</a>.</li>
 </ul>
-<p><strong>Using the app:</strong> read the <a href="USER_GUIDE/">user guide</a>.</p>
+<p><strong>Using the app:</strong> read the <a href="user_guide/">user guide</a>.</p>
 <p>Everything builds inside Docker; nothing but Docker
 (and <code>make</code>) is needed on the host.</p>
 <h2 id="screenshots">Screenshots<a class="headerlink" href="#screenshots" title="Permanent link">&para;</a></h2>
@@ -816,16 +816,12 @@ other devices with QR codes over a hotspot. It is in development: the
    file is for app stores and <code>mapping.txt</code> for developers.</li>
 <li>Optional, on a PC, in the folder with both files: <code>sha256sum -c SHA256SUMS --ignore-missing</code> must say <code>OK</code> for the APK.</li>
 <li>Open the APK on the phone and allow your browser or file manager to install apps when Android asks.</li>
-<li>Open the app and follow the setup. The <a href="USER_GUIDE/">user guide</a> says what comes next.</li>
+<li>Open the app and follow the setup. The <a href="user_guide/">user guide</a> says what comes next.</li>
 </ol>
 <p><strong>Update:</strong> install the newer APK over the old one, then open the app: it installs its new agent into Termux. Servers and
 their data stay. Android refuses an APK that is older, or signed with another key, such as a debug build over a release.</p>
-<p><strong>Uninstall:</strong> stop your servers first, and make <a href="USER_GUIDE/#back-up-restore-and-share">backups</a> of what you want
-to keep. Removing the app does not remove anything in Termux. To remove that too, run in Termux:</p>
-<div class="highlight"><pre><span></span><code>~/phone-server-host/agent/agent<span class="w"> </span>stop
-</code></pre></div>
-<p>and then delete the folder <code>~/phone-server-host</code> with everything in it, which includes all servers and their saved data,
-or uninstall Termux. <code>proot-distro list</code> shows Linux distributions that servers used (<code>phone-...</code>).</p>
+<p><strong>Uninstall:</strong> removing the app does not remove anything in Termux. The user guide says how to
+<a href="user_guide/#uninstall">uninstall the app, the agent and its files</a>.</p>
 <h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span>image<span class="w">      </span><span class="c1"># build the dev image (once, and after Dockerfile changes)</span>
 make<span class="w"> </span>check<span class="w">      </span><span class="c1"># tests of the agent and the app, and lint</span>
@@ -859,7 +855,7 @@ in a backup.</p>
 <h2 id="add-a-docker-compose-project">Add a Docker Compose project<a class="headerlink" href="#add-a-docker-compose-project" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Images</strong>: install Docker support (once, needs internet), then import the file made with <code>docker save</code>. It must be
-   for <code>linux/arm64</code>: see <a href="BUILD_IMAGE/">Build an image for a phone</a>.</li>
+   for <code>linux/arm64</code>: see <a href="build_image/">Build an image for a phone</a>.</li>
 <li><strong>Servers → Add a server → Compose</strong>: choose <code>compose.yaml</code> and, if there is one, <code>.env</code>. <strong>Check</strong> says what does not
    fit a phone.</li>
 <li><strong>Publish server</strong>: choose how other devices connect and scan the QR codes with them.</li>
@@ -879,7 +875,7 @@ in a backup.</p>
   <code>127.0.0.1</code> can be reached by other devices if the server listens on all addresses.</li>
 <li>Containers are not isolated: an image can read your other files in Termux.</li>
 <li>Images are never built, and never downloaded by themselves. Import each one from a file, a PC or a registry.</li>
-<li>Volumes are folders in <code>~/phone-server-host/projects/&lt;id&gt;/volumes</code>, and they survive a new image.</li>
+<li>Volumes are folders in <code>~/&lt;app-name&gt;/projects/&lt;id&gt;/volumes</code>, and they survive a new image.</li>
 </ul>
 <h2 id="update-back-up-and-share">Update, back up and share<a class="headerlink" href="#update-back-up-and-share" title="Permanent link">&para;</a></h2>
 <ul>

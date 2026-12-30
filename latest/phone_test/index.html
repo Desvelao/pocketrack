@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/PHONE_TEST/">
+        <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/phone_test/">
       
       
         <link rel="prev" href="../CHANGELOG/">
       
       
-        <link rel="next" href="../APP_STANDARDS/">
+        <link rel="next" href="../app_standards/">
       
       
         
@@ -259,7 +259,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../USER_GUIDE/" class="md-nav__link">
+      <a href="../user_guide/" class="md-nav__link">
         
   
   
@@ -286,7 +286,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../BUILD_IMAGE/" class="md-nav__link">
+      <a href="../build_image/" class="md-nav__link">
         
   
   
@@ -568,7 +568,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../APP_STANDARDS/" class="md-nav__link">
+      <a href="../app_standards/" class="md-nav__link">
         
   
   
@@ -742,12 +742,12 @@
 <p>What only a real phone can prove. A PC with Wi-Fi is the second device. Note the phone model, the Android version and
 everything that does not work. The parts can be done on different days, but A and B come first.</p>
 <p>If a step fails, send its message, the <strong>Log</strong> of the server and the end of the agent's log. In Termux:
-<code>tail -n 40 ~/phone-server-host/agent/agent.log</code>.</p>
+<code>tail -n 40 ~/&lt;app-name&gt;/agent/agent.log</code>.</p>
 <h2 id="before">Before<a class="headerlink" href="#before" title="Permanent link">&para;</a></h2>
 <p><code>make dev</code> puts the APK into <code>dist/</code>. Copy these to the Download folder of the phone:</p>
 <ul>
 <li>the newest APK in <code>dist/</code></li>
-<li>the image of a test server for <code>linux/arm64</code>, made with <code>docker save</code> (see <a href="../BUILD_IMAGE/">Build an image</a>). It has one
+<li>the image of a test server for <code>linux/arm64</code>, made with <code>docker save</code> (see <a href="../build_image/">Build an image</a>). It has one
   service with a web page and a health path, and saves data in <code>/data</code>. For part C it has a second port that only listens
   on <code>127.0.0.1</code>, such as an administration panel; for part D it can serve HTTPS with <code>cert.pem</code> and <code>key.pem</code> from
   <code>/data/config/tls</code></li>
@@ -776,6 +776,19 @@ everything that does not work. The parts can be done on different days, but A an
 </li>
 <li>Leave the phone alone for ten minutes with the screen off.<ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The agent still answers.</li>
+</ul>
+</li>
+<li><strong>Status → Let sleep</strong>, then <strong>Keep awake</strong>, and look at the notification of Termux each time.<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> "wake lock held" goes away and comes back.</li>
+</ul>
+</li>
+<li><strong>Status → Turn off</strong>, wait ten minutes with the screen off, then <strong>Turn on</strong>.<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Termux has no notification while off, and the servers that were on run again afterwards.</li>
+</ul>
+</li>
+<li>Start a server, <strong>Status → Stop the agent</strong>, wait ten minutes with the screen off.<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The server still answers, and no agent was started, also after opening the app.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Start the agent</strong>: the server shows as running, and <strong>Stop</strong> ends it.</li>
 </ul>
 </li>
 </ol>
@@ -842,7 +855,7 @@ everything that does not work. The parts can be done on different days, but A an
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> The app says that this build is already on the phone.</li>
 </ul>
 </li>
-<li><strong>Images → Receive from a PC</strong>, and run the command on the PC (see <a href="../BUILD_IMAGE/">Build an image</a>).<ul class="task-list">
+<li><strong>Images → Receive from a PC</strong>, and run the command on the PC (see <a href="../build_image/">Build an image</a>).<ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The image arrives and waits for <strong>Import</strong>.</li>
 </ul>
 </li>
@@ -872,6 +885,7 @@ everything that does not work. The parts can be done on different days, but A an
 </ol>
 <h2 id="g-extras">G. Extras<a class="headerlink" href="#g-extras" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> In Termux, <code>~/&lt;app-name&gt;/manage.sh status</code> answers, and <code>uninstall</code> removes the folder.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Download from a registry</strong>: <code>redis:7-alpine</code> arrives. This proves that the agent finds servers on the internet.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Add a server → Git</strong> with a repository that has a <code>compose.yaml</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Start from an example → Debian web server</strong> starts and shows its page.</li>

@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://Desvelao.github.io/pocketrack/0.1/CHANGELOG/">
       
       
-        <link rel="prev" href="../BUILD_IMAGE/">
+        <link rel="prev" href="../build_image/">
       
       
-        <link rel="next" href="../PHONE_TEST/">
+        <link rel="next" href="../phone_test/">
       
       
         
@@ -259,7 +259,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../USER_GUIDE/" class="md-nav__link">
+      <a href="../user_guide/" class="md-nav__link">
         
   
   
@@ -286,7 +286,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../BUILD_IMAGE/" class="md-nav__link">
+      <a href="../build_image/" class="md-nav__link">
         
   
   
@@ -384,6 +384,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#011---2026-12-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.1] - 2026-12-30
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] - 2026-12-30">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#010---2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -396,7 +435,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -478,7 +517,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../PHONE_TEST/" class="md-nav__link">
+      <a href="../phone_test/" class="md-nav__link">
         
   
   
@@ -506,7 +545,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../APP_STANDARDS/" class="md-nav__link">
+      <a href="../app_standards/" class="md-nav__link">
         
   
   
@@ -572,6 +611,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#011---2026-12-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.1] - 2026-12-30
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.1] - 2026-12-30">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#010---2026-12-29" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -584,7 +662,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -622,9 +700,33 @@ The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changel
 <a href="https://semver.org/">Semantic Versioning</a>. Add every user-visible change under <code>Unreleased</code>; the release
 workflow publishes the matching section as the GitHub Release notes.</p>
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="011---2026-12-30">[0.1.1] - 2026-12-30<a class="headerlink" href="#011---2026-12-30" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>Status</strong> tab that shows the agent and everything the setup needs, with buttons to check or redo each of them,
+  and to install the agent again.</li>
+<li><strong>Turn off</strong> stops publishing, all servers, the agent and the wake lock until <strong>Turn on</strong>, which starts again the
+  servers that were on.</li>
+<li><strong>Stop the agent</strong> and <strong>Start the agent</strong> on the Status tab. Servers that are on go on running without it.</li>
+<li><strong>Keep awake</strong> and <strong>Let sleep</strong> take and release the wake lock of Termux.</li>
+<li>An optional setting, <strong>Remember "Let sleep"</strong>: after <strong>Let sleep</strong>, the agent starts without the wake lock.</li>
+<li>Syntax colours in the editors, for YAML, <code>.env</code>, shell, Dockerfile, JSON and configuration files.</li>
+<li><code>agent status</code> in Termux says whether the agent runs, with its version, uptime and free space.</li>
+<li>A script in the folder of the app in Termux, <code>manage.sh</code>, shows the status and the log, stops everything and
+  uninstalls.</li>
+<li>The user guide says how to uninstall the app, the agent and its files in Termux, and how to run udocker by hand on
+  the images of the app.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Back up your servers before updating.</strong> The files in Termux are now in a folder named after the app, not in
+  <code>~/phone-server-host</code>. The new version starts empty: it stops the servers of the old folder and leaves its files, so
+  restore your backups afterwards. The app shows no Docker images of the old folder.</li>
+<li>The pages of the documentation site have lowercase addresses, such as <code>user_guide/</code>. Old links to them need updating.</li>
+</ul>
 <h2 id="010---2026-12-29">[0.1.0] - 2026-12-29<a class="headerlink" href="#010---2026-12-29" title="Permanent link">&para;</a></h2>
 <p>First release.</p>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Setup wizard that says what the app needs, connects it to Termux, installs the agent and checks every step.</li>
 <li>Agent that runs servers in Termux, restarts them after a crash and keeps them running when the app closes.</li>
