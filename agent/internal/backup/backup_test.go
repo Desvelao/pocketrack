@@ -55,7 +55,7 @@ func newEnv(t *testing.T) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Manager = &Manager{Dir: filepath.Join(root, "restore"), Home: home, Servers: s, Images: shelf, Free: free, Now: time.Now}
+	e.Manager = &Manager{Dir: filepath.Join(root, "restore"), Root: root, Home: home, Servers: s, Images: shelf, Free: free, Now: time.Now}
 	if err := e.Clean(); err != nil {
 		t.Fatal(err)
 	}

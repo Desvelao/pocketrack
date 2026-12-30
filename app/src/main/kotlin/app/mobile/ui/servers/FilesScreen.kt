@@ -34,6 +34,7 @@ import app.mobile.agent.Failure
 import app.mobile.agent.FilesApi
 import app.mobile.agent.failure
 import app.mobile.core.Issue
+import app.mobile.core.Language
 import app.mobile.ui.common.MainButton
 import app.mobile.ui.common.Notice
 import app.mobile.ui.common.OutlineButton
@@ -154,7 +155,7 @@ fun FilesContent(
         PartyPage(state.open.substringAfterLast('/'), state.open.takeIf { '/' in it }, leave) {
             state.error?.let { Notice(it.message(), error = true) }
             if (state.lost) Notice(stringResource(R.string.draft_lost), error = true)
-            CodeField(state.text, stringResource(R.string.files_content), 12, onChange = onEdit)
+            CodeField(state.text, stringResource(R.string.files_content), 12, language = Language.of(state.open), onChange = onEdit)
             Text(stringResource(R.string.files_next_start), style = MaterialTheme.typography.bodySmall)
             MainButton(stringResource(R.string.action_save), onSave, icon = R.drawable.ic_check, busy = state.busy)
             // Not the Compose file, which makes the project, and not one that is not there yet.

@@ -4,9 +4,9 @@
 # The two halves do not need each other and can run at the same time in containers of their own.
 set -eu
 HOME=$(mktemp -d); export HOME
-bin=$HOME/phone-server-host/agent; mkdir -p "$bin"; cp "$1" "$bin/agent"
+root=$HOME/some-app; bin=$root/agent; mkdir -p "$bin"; cp "$1" "$bin/agent"
 mkdir "$HOME/bin"; cp "$(dirname "$0")/testdata/udocker" "$HOME/bin/"; PATH=$HOME/bin:$PATH
-mkdir -p "$HOME/phone-server-host/udocker/lib"; touch "$HOME/phone-server-host/udocker/lib/VERSION"
+mkdir -p "$root/udocker/lib"; touch "$root/udocker/lib/VERSION"
 token=0123456789abcdef0123456789abcdef; printf %s "$token" > "$bin/token"
 api=https://127.0.0.1:7070/v1
 # The only certificate that is accepted, as the app does it.
@@ -16,10 +16,13 @@ serve() { "$bin/agent" serve >> "$HOME/log" 2>&1 & pid=$!; wait_for "$api/status
 call() { curl -s -H "Authorization: Bearer $token" "$@"; }
 wait_for() { for _ in $(seq 60); do call "$1" | grep -q "$2" && return; sleep 0.25; done; echo "FAILED: no $2 at $1"; exit 1; }
 ok() { echo "ok: $1"; }
+status() { code=0; out=$("$bin/agent" status 2>&1) || code=$?; }
 
 server() { pgrep -f "$bin/agent testserver"; }
 
+status; [ $code = 3 ] && [ "$out" = "not running" ]; ok "status without an agent"
 serve
+status; [ $code = 0 ]; echo "$out" | grep -q "^running, pid $pid\$"; echo "$out" | grep -q "^version "; ok "status of the running agent"
 if [ "${2:-all}" != compose ]; then
 [ "$(curl -s -o /dev/null -w '%{http_code}' $api/projects)" = 401 ]; ok "no token, no answer"
 [ "$("$bin/agent" cert)" = "$(cat "$bin/tls/cert.pem")" ]; if curl -s http://127.0.0.1:7070/v1/status | grep -q version; then exit 1; fi; ok "only TLS with the certificate of the agent"
@@ -38,10 +41,25 @@ before=$(server); "$bin/agent" stop; serve; [ "$(server)" = "$before" ]; ok "age
 kill -9 "$before"; wait_for $api/projects/test '"restarts":1'; wait_for $api/projects/test '"running"'; ok "crashed server restarted"
 call -X POST $api/projects/test/stop > /dev/null; wait_for $api/projects/test '"stopped"'
 if server; then exit 1; fi; ok "stopped"
-[ "$(call -o /dev/null -w '%{http_code}' -X DELETE $api/projects/test)" = 204 ]; [ ! -e "$HOME/phone-server-host/projects/test" ]; ok "removed"
+# The script for the user.
+manage=$root/manage.sh; [ -x "$manage" ]; "$manage" status | grep -q "^running"; ok "manage.sh: status"
+call -X POST $api/projects/test/start > /dev/null; wait_for $api/projects/test '"running"'
+kill -9 $pid; sleep 0.5; "$manage" stop > /dev/null; if server; then exit 1; fi; "$manage" status | grep -q "not running"; ok "manage.sh stops servers that have no agent"
+"$manage" logs | grep -q listens; ok "manage.sh: log of the agent it started"
+serve; wait_for $api/projects/test '"stopped"'
+[ "$(call -o /dev/null -w '%{http_code}' -X DELETE $api/projects/test)" = 204 ]; [ ! -e "$root/projects/test" ]; ok "removed"
 
 fi
-[ "${2:-all}" != native ] || exit 0
+# uninstall deletes only what the agent made.
+uninstall() {
+  cp -a "$root" "$HOME/copy"
+  echo no | "$root/manage.sh" uninstall > /dev/null && exit 1; [ -e "$bin/agent" ]; ok "manage.sh: nothing happens without yes"
+  echo yes | "$root/manage.sh" uninstall --keep-data > /dev/null; [ ! -e "$bin/agent" ] && [ ! -e "$bin/token" ] && [ -e "$bin/state.json" ]; ok "manage.sh: the agent removed, the data kept"
+  cp "$HOME/copy/agent/agent" "$HOME/copy/agent/token" "$bin/"; cp -a "$HOME/copy/agent/tls" "$bin/"
+  echo mine > "$root/mine"; mkdir -p "$HOME/.config/a.b"; printf %s "$root" > "$HOME/.config/a.b/folder"
+  echo yes | "$root/manage.sh" uninstall > /dev/null; [ "$(ls -A "$root")" = mine ]; [ ! -e "$HOME/.config/a.b" ]; ok "manage.sh: everything removed but what is not of the app"
+}
+if [ "${2:-all}" = native ]; then uninstall; exit 0; fi
 
 # A Compose project whose image comes from a file.
 case $(uname -m) in aarch64) arch=arm64 ;; *) arch=amd64 ;; esac
@@ -57,9 +75,9 @@ call -X POST $api/projects/demo/start | grep -q "has to be imported"; ok "it can
 upload=$(call -T image.tar.gz -X POST $api/images/uploads | sed 's/.*"upload":{"id":"\([a-z0-9]*\)".*/\1/')
 image=$(call $api/images | sed 's/.*"images":\[{"id":"\([0-9a-f]*\)".*/\1/')
 call -d "{\"images\":[{\"id\":\"$image\",\"name\":\"web:dev\"}]}" "$api/images/uploads/$upload/confirm" > /dev/null
-wait_for $api/images '"state":"done"'; [ -z "$(ls "$HOME/phone-server-host/images/uploads")" ]; ok "image imported, the upload is gone"
+wait_for $api/images '"state":"done"'; [ -z "$(ls "$root/images/uploads")" ]; ok "image imported, the upload is gone"
 call -X POST $api/projects/demo/start > /dev/null; wait_for $api/projects/demo '"state":"running"'; ok "container made, started and answers"
-files=$HOME/phone-server-host/projects/demo/volumes/data
+files=$root/projects/demo/volumes/data
 [ "$(cat "$files/seed.txt")" = from-image ]; [ -s "$files/tls/cert.pem" ]; ok "the volume has the files of the image and a certificate"
 call -X PUT -d '{"address":"192.168.43.1"}' $api/host-address
 openssl x509 -in "$files/tls/cert.pem" -noout -ext subjectAltName | grep -q 192.168.43.1; ok "certificate for the hotspot"
@@ -100,7 +118,8 @@ call -X DELETE $api/projects/demo; call -X DELETE "$api/images/$image" > /dev/nu
 answer=$(call -T demo.bundle -X POST $api/restore); restore=$(echo "$answer" | sed 's/{"token":"\([a-z0-9]*\)".*/\1/'); upload=$(echo "$answer" | sed 's/.*"upload":"\([a-z0-9]*\)".*/\1/')
 call -d '{"values":{"SECRET":"other $1"}}' $api/restore/$restore/confirm | grep -q '"image_missing"'
 call -d "{\"images\":[{\"id\":\"$image\",\"name\":\"web:dev\"}]}" "$api/images/uploads/$upload/confirm" > /dev/null; wait_for $api/images '"state":"done"'
-call -X POST $api/projects/demo/start > /dev/null; running; [ ! -e "$files/save" ]; grep -q 'other' "$HOME/phone-server-host/projects/demo/.env"; ok "a bundle became a new server with its image"
+call -X POST $api/projects/demo/start > /dev/null; running; [ ! -e "$files/save" ]; grep -q 'other' "$root/projects/demo/.env"; ok "a bundle became a new server with its image"
 call -X POST $api/projects/demo/stop > /dev/null; wait_for $api/projects/demo '"state":"stopped"'
 call -X DELETE $api/projects/demo; call -X DELETE "$api/images/$image" > /dev/null; wait_for $api/images '"kind":"delete","state":"done"'; sleep 1
-[ -z "$(ls "$HOME/phone-server-host/udocker/containers" "$HOME/phone-server-host/projects" | grep demo)" ]; [ -z "$(ls "$HOME/phone-server-host/udocker/repos/phone")" ]; ok "project, container and image removed"
+[ -z "$(ls "$root/udocker/containers" "$root/projects" | grep demo)" ]; [ -z "$(ls "$root/udocker/repos/phone")" ]; ok "project, container and image removed"
+uninstall

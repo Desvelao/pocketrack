@@ -42,6 +42,12 @@
     <string name="action_dismiss">Close</string>
     <string name="action_retry">Try again</string>
     <string name="agent_wake">Wake the agent</string>
+    <string name="agent_start">Start the agent</string>
+    <string name="agent_stop">Stop the agent</string>
+    <string name="agent_stopped_title">The agent is stopped</string>
+    <string name="agent_stopped_text">The servers that were on go on running. Nothing restarts one that fails, and this app cannot show or control them until you start the agent.</string>
+    <string name="agent_stop_confirm">Servers that are on go on running, and Termux keeps the phone awake for them. Nothing restarts one that fails, and you cannot control them until you start the agent again.</string>
+    <string name="error_agent_stopped">The agent is stopped. Start it first.</string>
 
     <string name="detail_address">Address on this phone</string>
     <string name="detail_uptime">Running for</string>
@@ -413,4 +419,61 @@
     <string name="phone_hot">The phone is hot. Take it out of its case and the sun, or stop a server.</string>
     <string name="phone_low_battery">The battery is low. Connect a charger.</string>
     <string name="phone_low_memory">Android has little memory left and may stop your servers. Close other apps.</string>
+
+    <!-- Status -->
+    <string name="nav_status">Status</string>
+    <string name="status_title">Status</string>
+    <string name="status_agent">Agent</string>
+    <string name="status_agent_running">Running, version %1$s</string>
+    <string name="status_agent_details">Up for %1$s · %2$s free of %3$s</string>
+    <string name="status_checking">Checking…</string>
+    <string name="status_reinstall">Install again</string>
+    <string name="status_reinstall_help">Puts the agent of this app into Termux and starts it. Your servers keep running.</string>
+    <string name="status_done_agent">The agent answers.</string>
+    <string name="status_termux">Termux</string>
+    <string name="status_installed">Installed</string>
+    <string name="status_missing">Not installed</string>
+    <string name="status_termux_open">Open Termux</string>
+    <string name="status_permission">Permission to run commands</string>
+    <string name="status_allowed">Allowed</string>
+    <string name="status_not_allowed">Not allowed</string>
+    <string name="status_listens">Termux accepts commands</string>
+    <string name="status_listens_yes">It answers</string>
+    <string name="status_listens_no">It does not answer</string>
+    <string name="status_listens_unknown">Cannot be checked without Termux and the permission</string>
+    <string name="status_check">Check again</string>
+    <string name="status_battery">Battery limits of Termux</string>
+    <string name="status_battery_off">No limits</string>
+    <string name="status_battery_on">Android limits Termux and may stop your servers</string>
+    <string name="status_child">Child processes</string>
+    <string name="status_child_confirmed">You said that you allowed them. Android does not let apps check it.</string>
+    <string name="status_child_unconfirmed">Not confirmed. Android does not let apps check it.</string>
+    <string name="status_test">Test server</string>
+    <string name="status_test_text">Starts a small server, checks that it answers and removes it again.</string>
+    <string name="status_test_passed">It answered</string>
+    <string name="status_docker">Docker support (optional)</string>
+    <string name="status_docker_unknown">Known when the agent answers</string>
+    <string name="status_docker_open">Open Images</string>
+    <string name="status_wake">Wake lock</string>
+    <string name="status_wake_text">Keeps the phone from sleeping, so that servers go on with the screen off. It uses more battery. Android does not let apps check it: the notification of Termux shows “wake lock held”. Starting the agent takes it again, unless you set it to remember “Let sleep” in Settings.</string>
+    <string name="status_wake_stopped">While the agent is stopped, letting the phone sleep could end your servers.</string>
+    <string name="status_wake_lock">Keep awake</string>
+    <string name="status_wake_unlock">Let sleep</string>
+    <string name="status_wake_locked">Termux was asked to keep the phone awake.</string>
+    <string name="status_wake_unlocked">Termux was asked to let the phone sleep.</string>
+    <string name="status_no_permission">This app may not run commands in Termux yet.</string>
+
+    <!-- Turning off and on -->
+    <string name="status_power">Power</string>
+    <string name="status_power_text">Turn everything off while you do not use it, to save the battery.</string>
+    <string name="power_turn_off">Turn off</string>
+    <string name="power_turn_on">Turn on</string>
+    <string name="power_off_title">Turned off</string>
+    <string name="power_off_text">No server runs, and this app does not start Termux by itself. Turn on to start the servers that were on. Termux can stay open if you have a terminal in it.</string>
+    <string name="power_confirm">This stops publishing, every server and the agent, and lets the phone sleep. Devices lose the connection.</string>
+    <string name="error_off">Turned off. Turn on first.</string>
+    <string name="error_still_running">The servers did not stop in time. Try again.</string>
+    <string name="status_wake_remembered">The agent will start without the wake lock, because you chose “Let sleep”.</string>
+    <string name="settings_wake">Remember “Let sleep”</string>
+    <string name="settings_wake_text">The agent then starts without the wake lock until you press “Keep awake”. Android may pause your servers with the screen off.</string>
 </resources>

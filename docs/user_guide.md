@@ -31,6 +31,28 @@ Open the app and follow the seven steps. Each one checks itself: after doing som
 
 **Settings → Setup** runs the steps again at any time.
 
+## Status
+
+The **Status** tab shows each thing that servers need, and has a button to check or redo it:
+
+- **Power**: **Turn off** when you do not use your servers, to save the battery. It stops publishing, every server and
+  the agent, and releases the wake lock. The app then does not start Termux by itself. **Turn on** starts the agent and
+  the servers that were on. Termux can stay open if you have a terminal in it.
+- **Agent**: its version, how long it has run and the free space. **Wake the agent** starts one that does not answer.
+  **Install again** replaces it with the one of the app; your servers keep running. **Stop the agent** ends it alone:
+  servers that are on go on, and Termux takes the wake lock so that Android does not end them. Nothing restarts a server
+  that fails, and the app cannot show or control them until you press **Start the agent**. Do not release the wake lock
+  from the notification of Termux meanwhile.
+- **Wake lock**: **Keep awake** stops the phone from sleeping, so that servers go on with the screen off. **Let sleep**
+  releases it, which saves battery, but Android may then pause your servers. Android does not let apps check the lock:
+  the notification of Termux shows "wake lock held". The agent takes it again each time it starts, unless
+  you turn on **Settings → Remember "Let sleep"**: then it starts without the lock until you press **Keep awake**. While Android limits the battery use of Termux,
+  Termux may ask to run in the background when it takes the lock.
+- **Termux, permission, commands, battery limits and child processes**: the steps of the setup, one by one. Android does
+  not let apps check the child processes, so the app only remembers that you confirmed them.
+- **Test server**: starts a small server, checks that it answers and removes it.
+- **Docker support**: whether it is installed. It is only needed for Docker images.
+
 ![Settings, with setup, storage, agent, theme and language](images/settings.png)
 
 ## Add a server
@@ -51,7 +73,7 @@ A server is a program that can read your other files in Termux. Only add what yo
 
 1. **Images → Install** Docker support. This needs internet once.
 2. Get the image onto the phone, in one of these ways:
-    - **Import a file** made with `docker save` for `linux/arm64` ([how to build one](BUILD_IMAGE.md)). Sharing the file
+    - **Import a file** made with `docker save` for `linux/arm64` ([how to build one](build_image.md)). Sharing the file
       to this app from another app does the same.
     - **Download from a registry**.
     - **Receive from a PC**, with the code that the app shows.
@@ -100,6 +122,8 @@ you are publishing, and a second one with sound says if something is wrong.
 ![A running server, with its buttons, address and log](images/server-detail.png)
 
 - **Edit settings** or **Edit files** appear when the server is stopped. Changes count from the next start.
+  The editors colour YAML, `.env`, shell, Dockerfile, JSON and `.conf`, `.cfg`, `.ini`, `.toml` or `.properties`
+  files. Other files, and texts over 16 KB, are shown plain.
 - A newer build: import an image with the same name, then **Replace and restart**. **Images → Roll back** goes back to the
   older build, but data that the newer one changed stays changed.
 - A project from Git: **Get the newest version**. Your `.env`, saved data and the files that you changed stay.
@@ -119,10 +143,66 @@ you are publishing, and a second one with sound says if something is wrong.
 **Settings → Storage** shows what each server needs and removes images and containers that no server uses. **Remove
 server** deletes its settings, log and saved data for good.
 
+## The files in Termux
+
+The agent, your servers and their data are in a folder in the home of Termux that is named after the app, in lowercase
+and with `-` for spaces. It is written `~/<app-name>` here. In Termux, `~/<app-name>/manage.sh` manages it:
+
+| Command | What it does |
+|---|---|
+| `manage.sh status` | Says whether the agent runs, with its version, uptime and free space |
+| `manage.sh logs` | Shows the end of the log of the agent |
+| `manage.sh stop` | Stops all servers and the agent, and lets the phone sleep |
+| `manage.sh uninstall` | Deletes everything in the folder, after you type `yes` |
+| `manage.sh uninstall --keep-data` | Removes the agent, and keeps servers, images and data |
+
+The app starts the agent again when you open it.
+
+The app keeps Docker images and containers in a folder of its own. To look at them with udocker in Termux, name that
+folder:
+
+```bash
+UDOCKER_DIR=~/<app-name>/udocker udocker ps
+```
+
+Without `UDOCKER_DIR`, udocker uses another folder, `~/.udocker` by default, and may try to download its tools again.
+Remove images and containers from the app, not by hand.
+
+**Coming from version 0.1.0:** its files are in `~/phone-server-host`. Make backups before you update. The new version
+stops the servers there and leaves the files: restore your backups, then delete the folder if you no longer need it.
+
+## Uninstall
+
+Removing the app does not remove anything in Termux: the agent and your servers stay, and can go on running. To remove
+everything, do these steps in order.
+
+1. Make [backups](#back-up-restore-and-share) of what you want to keep, and copy them off the phone.
+2. Uninstall the app in Android.
+3. In Termux, run the script and type `yes`. **This deletes all servers, images, certificates and saved data, and cannot
+   be undone.**
+
+    ```bash
+    ~/<app-name>/manage.sh uninstall
+    ```
+
+What can be left, to remove if you want:
+
+- The folder `~/phone-server-host` of version 0.1.0.
+- Programs that the app installed for Docker images, Git and distributions, if nothing else of yours uses them:
+  `pkg uninstall udocker proot-distro python git`.
+- Programs that the install commands of your servers added, and server folders that you set with `dir` outside
+  the folder of the app.
+- The line `allow-external-apps=true` in `~/.termux/termux.properties`.
+- The settings changed during setup: the battery limits of Termux and the child processes. On Android 12 and 13, from a
+  PC: `adb shell settings delete global settings_enable_monitor_phantom_procs`.
+
+Uninstalling Termux instead removes everything inside it, including files that have nothing to do with this app.
+
 ## Problems
 
 | Problem | What helps |
 |---|---|
+| Something from the setup stopped working | Open the **Status** tab: it says what, and has a button for it |
 | The agent does not answer | Tap **Wake the agent**. If it fails, open Termux once, then try again |
 | Another program answers where the agent should be | Another app uses port 7070. Remove it or stop it, then wake the agent |
 | Servers are gone after the phone restarted | Open this app once: it starts the agent, and the servers that ran come back |
@@ -140,7 +220,7 @@ The app has no accounts, advertising or analytics, and sends nothing to its auth
 **What stays on the phone:** the name and password of hotspots that you type or choose, and the secret that the app and
 the agent share (in the app); your servers with their settings, logs and saved data, registry accounts and the
 certificates (in Termux). Logs can hold names and addresses of users. Removing a server deletes its data and log, and
-removing the app does not remove what is in Termux (see the [README](../README.md#install-the-app)).
+removing the app does not remove what is in Termux (see [Uninstall](#uninstall)).
 
 **What goes over the internet, only when you ask for it or install something:** image registries, Git servers, Linux
 distributions and the package mirrors of Termux see the address of your connection and what you ask for. Downloading from
@@ -153,4 +233,5 @@ bundles that you give away contain what the app lists before you save them.
 
 Open an issue in the repository where you got the app. Add the model of the phone, the Android version, the version of
 the app (bottom of **Settings**), the message, and the log of the server. The end of the log of the agent is in Termux:
-`tail -n 40 ~/phone-server-host/agent/agent.log`. Read what you send: logs can have names and addresses in them.
+`tail -n 40 ~/<app-name>/agent/agent.log`. `~/<app-name>/agent/agent status` says whether it runs, with its
+version, uptime and free space. Read what you send: logs can have names and addresses in them.

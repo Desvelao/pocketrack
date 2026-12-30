@@ -36,6 +36,7 @@ import app.mobile.agent.failure
 import app.mobile.core.Example
 import app.mobile.core.GitJob
 import app.mobile.core.GitRequest
+import app.mobile.core.Language
 import app.mobile.core.ServerForm
 import app.mobile.core.ServerForm.Field
 import app.mobile.ui.common.MainButton
@@ -231,7 +232,7 @@ fun EditContent(
         if (state.lost) Notice(stringResource(R.string.draft_lost), error = true)
         val unreadable = stringResource(R.string.compose_unreadable)
         when (state.mode) {
-            EditMode.TEXT -> CodeField(state.text, stringResource(R.string.edit_text_label), 10, onChange = onText)
+            EditMode.TEXT -> CodeField(state.text, stringResource(R.string.edit_text_label), 10, language = Language.YAML, onChange = onText)
             EditMode.FORM -> {
                 Examples(onForm)
                 FormFields(state.form, if (state.showErrors) state.form.errors() else emptySet(), wrongField, onForm)

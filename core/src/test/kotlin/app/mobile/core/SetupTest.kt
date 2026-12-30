@@ -51,9 +51,9 @@ class SetupTest {
     fun installScriptOnlyAcceptsSafeValues() {
         val sha = "a".repeat(64)
         val token = "b".repeat(64)
-        assertFalse("\$dir" !in AgentScripts.install(5000, "c0de", sha, token))
-        assertFailsWith<IllegalArgumentException> { AgentScripts.install(5000, "x; rm", sha, token) }
-        assertFailsWith<IllegalArgumentException> { AgentScripts.install(5000, "c0de", "\$(id)", token) }
-        assertFailsWith<IllegalArgumentException> { AgentScripts.install(5000, "c0de", sha, "short") }
+        assertFalse("\$dir" !in AgentScripts.install("app", "a.b", 5000, "c0de", sha, token))
+        assertFailsWith<IllegalArgumentException> { AgentScripts.install("app", "a.b", 5000, "x; rm", sha, token) }
+        assertFailsWith<IllegalArgumentException> { AgentScripts.install("app", "a.b", 5000, "c0de", "\$(id)", token) }
+        assertFailsWith<IllegalArgumentException> { AgentScripts.install("app", "a.b", 5000, "c0de", sha, "short") }
     }
 }

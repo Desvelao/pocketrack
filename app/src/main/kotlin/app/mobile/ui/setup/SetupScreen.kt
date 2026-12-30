@@ -1,5 +1,6 @@
 package app.mobile.ui.setup
 
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -38,13 +39,12 @@ import app.mobile.agent.Failure
 import app.mobile.agent.Installer
 import app.mobile.agent.SetupApi
 import app.mobile.agent.failure
+import app.mobile.agent.testRun
 import app.mobile.core.AgentScripts
 import app.mobile.core.ChildProcessHelp
-import app.mobile.core.ServerState
 import app.mobile.core.Setup
 import app.mobile.core.SetupFacts
 import app.mobile.core.SetupStep
-import app.mobile.core.TestServer
 import app.mobile.data.AppSettings
 import app.mobile.data.SetupSettings
 import app.mobile.termux.Termux
@@ -64,14 +64,11 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 enum class SetupError(val text: Int) {
     PERMISSION(R.string.setup_permission_denied),
@@ -159,6 +156,7 @@ class SetupViewModel internal constructor(
 
     fun installAgent() = work {
         try {
+            settings.setOff(false) // installing it is turning it on
             installer.install()
             look()
             null
@@ -174,34 +172,11 @@ class SetupViewModel internal constructor(
     fun skipBattery() = work { settings.setBatterySkipped(); look(); null }
 
     fun runTest() = work {
-        try {
-            removeTest() // from a test that was interrupted
-            client.create(TestServer.MANIFEST)
-            client.start(TestServer.ID)
-            // The agent only says "running" after the server answered over the network.
-            repeat(40) {
-                if (client.server(TestServer.ID).state == ServerState.RUNNING) {
-                    settings.setSetupDone()
-                    _state.update { it.copy(facts = it.facts.copy(testPassed = true)) }
-                    return@work null
-                }
-                delay(500)
-            }
-            SetupError.TEST to Failure(reason = client.logs(TestServer.ID).takeLast(300))
-        } catch (e: IOException) {
-            SetupError.TEST to e.failure()
-        } finally {
-            withContext(NonCancellable) { runCatching { removeTest() } }
-        }
-    }
-
-    private suspend fun removeTest() {
-        if (client.servers().none { it.id == TestServer.ID }) return
-        client.stop(TestServer.ID)
-        repeat(50) {
-            if (client.server(TestServer.ID).state.canEdit) return client.delete(TestServer.ID)
-            delay(300)
-        }
+        val failure = client.testRun()
+        if (failure != null) return@work SetupError.TEST to failure
+        settings.setSetupDone()
+        _state.update { it.copy(facts = it.facts.copy(testPassed = true)) }
+        null
     }
 
     private fun work(step: suspend () -> Pair<SetupError, Failure?>?) {
@@ -226,23 +201,31 @@ fun SetupScreen(onFinish: () -> Unit, onBack: (() -> Unit)?, model: SetupViewMod
             SetupStep.TERMUX -> context.openLink("https://f-droid.org/packages/com.termux/")
             SetupStep.PERMISSION -> permission.launch(Termux.PERMISSION)
             SetupStep.EXTERNAL_APPS -> {
-                context.copy(AgentScripts.ALLOW_EXTERNAL_APPS)
                 model.lineCopied()
-                context.packageManager.getLaunchIntentForPackage(Termux.PACKAGE)?.let(context::open)
+                context.copyAllowLineAndOpenTermux()
             }
             SetupStep.AGENT -> model.installAgent()
-            SetupStep.BATTERY -> context.open(
-                if (Setup.batteryIsInAppSettings(state.facts.sdk)) {
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${Termux.PACKAGE}".toUri())
-                } else {
-                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                },
-            )
-            SetupStep.CHILD_PROCESSES -> context.open(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            SetupStep.BATTERY -> context.openTermuxBatterySettings(state.facts.sdk)
+            SetupStep.CHILD_PROCESSES -> context.openDeveloperOptions()
             SetupStep.TEST -> model.runTest()
         }
     }
 }
+
+internal fun Context.copyAllowLineAndOpenTermux() {
+    copy(AgentScripts.ALLOW_EXTERNAL_APPS)
+    packageManager.getLaunchIntentForPackage(Termux.PACKAGE)?.let { open(it) }
+}
+
+internal fun Context.openTermuxBatterySettings(sdk: Int) = open(
+    if (Setup.batteryIsInAppSettings(sdk)) {
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${Termux.PACKAGE}".toUri())
+    } else {
+        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+    },
+)
+
+internal fun Context.openDeveloperOptions() = open(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
 
 private val SetupStep.title: Int
     get() = when (this) {

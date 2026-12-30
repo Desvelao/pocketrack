@@ -30,9 +30,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.mobile.R
 import app.mobile.agent.AgentClient
-import app.mobile.agent.AgentInstaller
 import app.mobile.agent.Failure
+import app.mobile.agent.Power
 import app.mobile.agent.failure
+import app.mobile.data.AppSettings
 import app.mobile.core.AgentStatus
 import app.mobile.core.PhoneHealth
 import app.mobile.core.Server
@@ -59,6 +60,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -68,6 +70,9 @@ data class ServersState(
     val status: AgentStatus? = null,
     val servers: List<Server> = emptyList(),
     val waking: Boolean = false,
+    /** The user turned everything off. */
+    val off: Boolean = false,
+    val stopped: Boolean = false,
     val phone: PhoneHealth? = null,
     val error: Failure? = null,
 )
@@ -75,7 +80,8 @@ data class ServersState(
 @HiltViewModel
 class ServersViewModel @Inject constructor(
     private val client: AgentClient,
-    private val installer: AgentInstaller,
+    private val power: Power,
+    private val settings: AppSettings,
     monitor: PhoneMonitor,
 ) : ViewModel() {
     private val waking = MutableStateFlow(false)
@@ -87,10 +93,10 @@ class ServersViewModel @Inject constructor(
             val state = try {
                 val status = client.status()
                 // Also brings a newer agent into Termux after this app was updated.
-                if (!tried) wake()
+                if (!tried && !settings.off.first() && !settings.agentStopped.first()) wake()
                 ServersState(loading = false, status = status, servers = client.servers().filter { it.id != TestServer.ID })
             } catch (_: IOException) {
-                if (!tried) wake()
+                if (!tried && !settings.off.first() && !settings.agentStopped.first()) wake()
                 ServersState(loading = false)
             }
             emit(state)
@@ -98,14 +104,18 @@ class ServersViewModel @Inject constructor(
         }
     }
 
-    val state = combine(polled, waking, error, monitor.health) { s, w, e, p -> s.copy(waking = w, error = e, phone = p) }
+    private val chosen = combine(settings.off, settings.agentStopped, ::Pair)
+
+    val state = combine(polled, waking, error, monitor.health, chosen) { s, w, e, p, (off, stopped) ->
+        s.copy(waking = w, error = e, phone = p, off = off, stopped = stopped)
+    }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), ServersState())
 
     fun wake() {
         tried = true
         if (!waking.compareAndSet(expect = false, update = true)) return
         viewModelScope.launch {
-            error.value = try { installer.wake(); null } catch (e: IOException) { e.failure() }
+            error.value = if (settings.off.first()) power.turnOn() else power.startAgent()
             waking.value = false
         }
     }
@@ -136,9 +146,24 @@ fun ServersContent(
     val context = LocalContext.current
     val on = state.servers.filter { it.state.isOn }
     val offline = state.status == null
+    val offlineTitle = when {
+        state.off -> R.string.power_off_title
+        state.stopped -> R.string.agent_stopped_title
+        else -> R.string.agent_offline_title
+    }
+    val offlineText = when {
+        state.off -> R.string.power_off_text
+        state.stopped -> R.string.agent_stopped_text
+        else -> R.string.agent_offline_text
+    }
+    val offlineAction = when {
+        state.off -> R.string.power_turn_on
+        state.stopped -> R.string.agent_start
+        else -> R.string.agent_wake
+    }
     val title = when {
         state.loading -> stringResource(R.string.nav_servers)
-        offline -> stringResource(R.string.agent_offline_title)
+        offline -> stringResource(offlineTitle)
         state.servers.isEmpty() -> stringResource(R.string.servers_title_empty)
         on.isEmpty() -> stringResource(R.string.servers_title_off)
         on.size == 1 -> stringResource(R.string.servers_title_on, on[0].name)
@@ -156,7 +181,7 @@ fun ServersContent(
         val one = on.singleOrNull()
         when {
             state.loading -> LinearProgressIndicator(Modifier.fillMaxWidth(), Party.onHeader, Party.headerTrack)
-            offline -> MainButton(stringResource(R.string.agent_wake), onWake, icon = R.drawable.ic_play, busy = state.waking)
+            offline -> MainButton(stringResource(offlineAction), onWake, icon = R.drawable.ic_play, busy = state.waking)
             state.servers.isEmpty() -> MainButton(stringResource(R.string.servers_add), onAdd, icon = R.drawable.ic_plus)
             one != null -> {
                 if (one.state == ServerState.RUNNING && one.opensInBrowser) {
@@ -175,7 +200,7 @@ fun ServersContent(
     }) {
         state.error?.let { Notice(it.message(), error = true) }
         if (offline) {
-            if (!state.loading) PartyCard { Text(stringResource(R.string.agent_offline_text), style = MaterialTheme.typography.bodyLarge) }
+            if (!state.loading) PartyCard { Text(stringResource(offlineText), style = MaterialTheme.typography.bodyLarge) }
             return@PartyPage
         }
         if (state.servers.isNotEmpty()) {

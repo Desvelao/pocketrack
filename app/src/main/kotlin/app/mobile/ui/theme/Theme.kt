@@ -64,6 +64,19 @@ private val DarkColors = darkColorScheme(
     error = Color(0xFFFFB4AB), onError = Color(0xFF690005),
 )
 
+/** The colours of the text in the editors, readable on the background of each theme. */
+data class CodeColors(val comment: Color, val key: Color, val string: Color, val number: Color, val variable: Color, val keyword: Color)
+
+val LightCode = CodeColors(
+    comment = Color(0xFF636985), key = Blue, string = Color(0xFF0A6B4B), number = Color(0xFF8F4700),
+    variable = Color(0xFF8A2A9E), keyword = Color(0xFFA3195B),
+)
+
+val DarkCode = CodeColors(
+    comment = Color(0xFF9096BC), key = Color(0xFF9DB0FF), string = Color(0xFF7BE3B8), number = Color(0xFFFFD23F),
+    variable = Color(0xFFF0A8FF), keyword = Color(0xFFFF9EC4),
+)
+
 private fun family(resource: Int, vararg weights: Int) = FontFamily(
     weights.map {
         Font(resource, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it)))

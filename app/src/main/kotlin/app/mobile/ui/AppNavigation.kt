@@ -34,10 +34,12 @@ import app.mobile.ui.servers.ServersScreen
 import app.mobile.ui.settings.SettingsScreen
 import app.mobile.ui.settings.StorageScreen
 import app.mobile.ui.setup.SetupScreen
+import app.mobile.ui.status.StatusScreen
 
 private const val SETUP = "setup"
 private const val SERVERS = "servers"
 private const val IMAGES = "images"
+private const val STATUS = "status"
 private const val SETTINGS = "settings"
 private const val ADD = "add"
 private const val STORAGE = "storage"
@@ -49,7 +51,7 @@ fun AppNavigation(setupDone: Boolean, showImages: Int = 0) {
     val start = rememberSaveable { if (setupDone) SERVERS else SETUP } // stays when the setup finishes
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
-    val tabs = route == SERVERS || route == IMAGES || route == SETTINGS
+    val tabs = route == SERVERS || route == IMAGES || route == STATUS || route == SETTINGS
     fun tab(to: String) = nav.navigate(to) {
         popUpTo(SERVERS) { saveState = true }
         launchSingleTop = true
@@ -93,7 +95,8 @@ fun AppNavigation(setupDone: Boolean, showImages: Int = 0) {
             composable("host/{id}") { HostScreen({ nav.popBackStack() }) }
             composable(STORAGE) { StorageScreen({ nav.popBackStack() }) }
             composable(IMAGES) { ImagesScreen({ nav.navigate("server/$it") }) }
-            composable(SETTINGS) { SettingsScreen({ nav.navigate(SETUP) }, { nav.navigate(STORAGE) }) }
+            composable(STATUS) { StatusScreen({ tab(IMAGES) }) }
+            composable(SETTINGS) { SettingsScreen({ nav.navigate(SETUP) }, { nav.navigate(STORAGE) }, { tab(STATUS) }) }
         }
         if (tabs) {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
@@ -105,6 +108,7 @@ fun AppNavigation(setupDone: Boolean, showImages: Int = 0) {
                 listOf(
                     Triple(SERVERS, R.drawable.ic_list, R.string.nav_servers),
                     Triple(IMAGES, R.drawable.ic_box, R.string.nav_images),
+                    Triple(STATUS, R.drawable.ic_status, R.string.nav_status),
                     Triple(SETTINGS, R.drawable.ic_gear, R.string.nav_settings),
                 ).forEach { (to, icon, label) ->
                     NavigationBarItem(

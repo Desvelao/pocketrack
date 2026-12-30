@@ -56,7 +56,7 @@ app/              Android application (namespace app.mobile)
 agent/            Go agent: internal/{manifest,compose,images,certs,runtime,supervisor,store,logs,api,backup,git,packages}
                   testdata/udocker stands in for udocker in e2e.sh
 tools/            push-image.sh, for make push-image; docs/ builds and publishes the documentation site
-docs/             PHONE_TEST.md is what a real phone has to prove; mkdocs.yml lists the pages of the site
+docs/             phone_test.md is what a real phone has to prove; mkdocs.yml lists the pages of the site
 ```
 
 Keep domain logic in `core` and out of the UI. All randomness and time go through injected
@@ -98,7 +98,7 @@ dependencies so tests are deterministic.
 - **Dependency injection:** Hilt. `App` is `@HiltAndroidApp` and `MainActivity` is `@AndroidEntryPoint`; add
   `@HiltViewModel` view models and `@Module`s as the app grows.
 - **App standards:** Settings inputs, language selector, theme selector and the version/About modal follow
-  `docs/APP_STANDARDS.md`.
+  `docs/app_standards.md`.
 - **UI text** lives in string resources. The app name comes from `R.string.app_name`, never hard-coded.
 - **Accessibility:** touch targets at least 48dp, `contentDescription` on icon-only controls, and never colour as
   the only cue.

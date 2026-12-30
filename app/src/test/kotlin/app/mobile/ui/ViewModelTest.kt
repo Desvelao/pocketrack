@@ -157,6 +157,7 @@ class ViewModelTest {
         var there = false
         var broken = false
 
+        override suspend fun status(): AgentStatus = unused()
         override suspend fun create(manifest: String) = Server(TestServer.ID, "Setup test").also { there = true; calls += "create" }
         override suspend fun start(id: String): Server {
             if (broken) throw IOException("gone")
@@ -179,12 +180,14 @@ class ViewModelTest {
         object : Installer {
             override suspend fun install() = unused()
             override suspend fun statusOrNull(): AgentStatus? = null
+            override suspend fun wake() = unused()
         },
         agent,
         object : SetupSettings {
             override val childProcessesConfirmed = flowOf(true)
             override val batterySkipped = flowOf(false)
             override suspend fun setSetupDone() = unused()
+            override suspend fun setOff(off: Boolean) = unused()
             override suspend fun setChildProcessesConfirmed() = unused()
             override suspend fun setBatterySkipped() = unused()
         },

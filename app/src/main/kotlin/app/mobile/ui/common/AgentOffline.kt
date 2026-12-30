@@ -12,29 +12,34 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.mobile.R
-import app.mobile.agent.AgentInstaller
 import app.mobile.agent.Failure
-import app.mobile.agent.failure
+import app.mobile.agent.Power
+import app.mobile.data.AppSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class WakeState(val waking: Boolean = false, val error: Failure? = null)
+data class WakeState(val waking: Boolean = false, val error: Failure? = null, val off: Boolean = false, val stopped: Boolean = false)
 
 @HiltViewModel
-class WakeViewModel @Inject constructor(private val installer: AgentInstaller) : ViewModel() {
+class WakeViewModel @Inject constructor(
+    private val power: Power,
+    settings: AppSettings,
+) : ViewModel() {
     private val _state = MutableStateFlow(WakeState())
-    val state = _state.asStateFlow()
+    val state = combine(_state, settings.off, settings.agentStopped) { s, off, stopped -> s.copy(off = off, stopped = stopped) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), WakeState())
 
     fun wake(onAwake: () -> Unit) {
         if (_state.value.waking) return
         _state.value = WakeState(waking = true)
         viewModelScope.launch {
-            val error = try { installer.wake(); null } catch (e: IOException) { e.failure() }
+            val error = if (state.value.off) power.turnOn() else power.startAgent()
             _state.update { WakeState(error = error) }
             if (error == null) onAwake()
         }
@@ -46,9 +51,14 @@ class WakeViewModel @Inject constructor(private val installer: AgentInstaller) :
 fun AgentOffline(onAwake: () -> Unit = {}, model: WakeViewModel = hiltViewModel()) {
     val state by model.state.collectAsStateWithLifecycle()
     PartyCard {
-        SectionTitle(stringResource(R.string.agent_offline_title))
-        Text(stringResource(R.string.error_agent), style = MaterialTheme.typography.bodyLarge)
+        val (title, text, action) = when {
+            state.off -> Triple(R.string.power_off_title, R.string.power_off_text, R.string.power_turn_on)
+            state.stopped -> Triple(R.string.agent_stopped_title, R.string.agent_stopped_text, R.string.agent_start)
+            else -> Triple(R.string.agent_offline_title, R.string.error_agent, R.string.agent_wake)
+        }
+        SectionTitle(stringResource(title))
+        Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)
         state.error?.let { Notice(it.message(), error = true) }
-        MainButton(stringResource(R.string.agent_wake), { model.wake(onAwake) }, Modifier.fillMaxWidth(), R.drawable.ic_play, busy = state.waking)
+        MainButton(stringResource(action), { model.wake(onAwake) }, Modifier.fillMaxWidth(), R.drawable.ic_play, busy = state.waking)
     }
 }

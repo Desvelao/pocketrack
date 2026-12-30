@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-/** Two or three short options, as docs/APP_STANDARDS.md describes them. More go in rows of two, so that words fit. */
+/** Two or three short options, as docs/app_standards.md describes them. More go in rows of two, so that words fit. */
 @Composable
 fun <T> Pills(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     val colors = MaterialTheme.colorScheme

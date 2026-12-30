@@ -16,11 +16,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -67,6 +69,10 @@ class SettingsViewModel @Inject constructor(private val settings: AppSettings, i
     val agent = flow { while (true) { emit(installer.statusOrNull()); delay(3_000) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
+    val rememberWakeLock = settings.rememberWakeLock.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun setRememberWakeLock(remember: Boolean) { viewModelScope.launch { settings.setRememberWakeLock(remember) } }
+
     fun setTheme(mode: ThemeMode) { viewModelScope.launch { settings.setTheme(mode) } }
 }
 
@@ -74,14 +80,15 @@ class SettingsViewModel @Inject constructor(private val settings: AppSettings, i
 private val languages = listOf("en" to R.string.language_english)
 
 @Composable
-fun SettingsScreen(onSetup: () -> Unit, onStorage: () -> Unit, model: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onSetup: () -> Unit, onStorage: () -> Unit, onStatus: () -> Unit, model: SettingsViewModel = hiltViewModel()) {
     val theme by model.theme.collectAsStateWithLifecycle()
     val agent by model.agent.collectAsStateWithLifecycle()
+    val rememberWakeLock by model.rememberWakeLock.collectAsStateWithLifecycle()
     var tag by rememberSaveable { mutableStateOf(AppCompatDelegate.getApplicationLocales()[0]?.language.orEmpty()) }
     SettingsContent(theme, model::setTheme, tag, {
         tag = it
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(it))
-    }, agent, onSetup, onStorage)
+    }, agent, onSetup, onStorage, onStatus, rememberWakeLock, model::setRememberWakeLock)
 }
 
 @Composable
@@ -93,6 +100,9 @@ fun SettingsContent(
     agent: AgentStatus?,
     onSetup: () -> Unit,
     onStorage: () -> Unit,
+    onStatus: () -> Unit,
+    rememberWakeLock: Boolean,
+    onRememberWakeLock: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     var licences by rememberSaveable { mutableStateOf(false) }
@@ -109,7 +119,23 @@ fun SettingsContent(
                 stringResource(R.string.settings_agent),
                 agent?.let { stringResource(R.string.settings_agent_online, it.version) }
                     ?: stringResource(R.string.settings_agent_offline),
+                onStatus,
             )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(
+                Modifier.fillMaxWidth().toggleable(rememberWakeLock, role = Role.Switch, onValueChange = onRememberWakeLock)
+                    .heightIn(min = 48.dp).padding(18.dp, 12.dp),
+                Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_wake), style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(R.string.settings_wake_text),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(rememberWakeLock, onCheckedChange = null)
+            }
         }
         SectionTitle(stringResource(R.string.settings_section_theme))
         Pills(

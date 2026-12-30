@@ -3,13 +3,13 @@
 Turns an Android phone into a small server: the app starts and watches servers that run in
 [Termux](https://termux.dev), without root. It runs native servers and Docker Compose projects, and publishes them to
 other devices with QR codes over a hotspot. It is in development: the
-[phone test](docs/PHONE_TEST.md) lists what a real phone still has to prove.
+[phone test](docs/phone_test.md) lists what a real phone still has to prove.
 
 - `app/`, `core/`: the Android app (Kotlin, Jetpack Compose, Material 3).
 - `agent/`: a Go program that the app installs in Termux. It runs the servers and only listens on `127.0.0.1`.
-- `docs/`: see [Build an image for a phone](docs/BUILD_IMAGE.md) and [Phone test](docs/PHONE_TEST.md).
+- `docs/`: see [Build an image for a phone](docs/build_image.md) and [Phone test](docs/phone_test.md).
 
-**Using the app:** read the [user guide](docs/USER_GUIDE.md).
+**Using the app:** read the [user guide](docs/user_guide.md).
 
 Everything builds inside Docker; nothing but Docker
 (and `make`) is needed on the host.
@@ -29,20 +29,13 @@ You need a phone with a 64-bit ARM processor and Android 8 or later, and Termux 
    file is for app stores and `mapping.txt` for developers.
 2. Optional, on a PC, in the folder with both files: `sha256sum -c SHA256SUMS --ignore-missing` must say `OK` for the APK.
 3. Open the APK on the phone and allow your browser or file manager to install apps when Android asks.
-4. Open the app and follow the setup. The [user guide](docs/USER_GUIDE.md) says what comes next.
+4. Open the app and follow the setup. The [user guide](docs/user_guide.md) says what comes next.
 
 **Update:** install the newer APK over the old one, then open the app: it installs its new agent into Termux. Servers and
 their data stay. Android refuses an APK that is older, or signed with another key, such as a debug build over a release.
 
-**Uninstall:** stop your servers first, and make [backups](docs/USER_GUIDE.md#back-up-restore-and-share) of what you want
-to keep. Removing the app does not remove anything in Termux. To remove that too, run in Termux:
-
-```bash
-~/phone-server-host/agent/agent stop
-```
-
-and then delete the folder `~/phone-server-host` with everything in it, which includes all servers and their saved data,
-or uninstall Termux. `proot-distro list` shows Linux distributions that servers used (`phone-...`).
+**Uninstall:** removing the app does not remove anything in Termux. The user guide says how to
+[uninstall the app, the agent and its files](docs/user_guide.md#uninstall).
 
 ## Commands
 
@@ -87,7 +80,7 @@ in a backup.
 ## Add a Docker Compose project
 
 1. **Images**: install Docker support (once, needs internet), then import the file made with `docker save`. It must be
-   for `linux/arm64`: see [Build an image for a phone](docs/BUILD_IMAGE.md).
+   for `linux/arm64`: see [Build an image for a phone](docs/build_image.md).
 2. **Servers → Add a server → Compose**: choose `compose.yaml` and, if there is one, `.env`. **Check** says what does not
    fit a phone.
 3. **Publish server**: choose how other devices connect and scan the QR codes with them.
@@ -110,7 +103,7 @@ What is different from Docker on a PC:
   `127.0.0.1` can be reached by other devices if the server listens on all addresses.
 - Containers are not isolated: an image can read your other files in Termux.
 - Images are never built, and never downloaded by themselves. Import each one from a file, a PC or a registry.
-- Volumes are folders in `~/phone-server-host/projects/<id>/volumes`, and they survive a new image.
+- Volumes are folders in `~/<app-name>/projects/<id>/volumes`, and they survive a new image.
 
 ## Update, back up and share
 

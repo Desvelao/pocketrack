@@ -16,12 +16,12 @@ watch:
 
 nav:
   - Home: index.md
-  - User guide: USER_GUIDE.md
-  - Build an image: BUILD_IMAGE.md
+  - User guide: user_guide.md
+  - Build an image: build_image.md
   - Changelog: CHANGELOG.md
   - Development:
-      - Phone test: PHONE_TEST.md
-      - App standards: APP_STANDARDS.md
+      - Phone test: phone_test.md
+      - App standards: app_standards.md
 
 theme:
   name: material

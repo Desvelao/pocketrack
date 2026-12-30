@@ -4,14 +4,14 @@ What only a real phone can prove. A PC with Wi-Fi is the second device. Note the
 everything that does not work. The parts can be done on different days, but A and B come first.
 
 If a step fails, send its message, the **Log** of the server and the end of the agent's log. In Termux:
-`tail -n 40 ~/phone-server-host/agent/agent.log`.
+`tail -n 40 ~/<app-name>/agent/agent.log`.
 
 ## Before
 
 `make dev` puts the APK into `dist/`. Copy these to the Download folder of the phone:
 
 - the newest APK in `dist/`
-- the image of a test server for `linux/arm64`, made with `docker save` (see [Build an image](BUILD_IMAGE.md)). It has one
+- the image of a test server for `linux/arm64`, made with `docker save` (see [Build an image](build_image.md)). It has one
   service with a web page and a health path, and saves data in `/data`. For part C it has a second port that only listens
   on `127.0.0.1`, such as an administration panel; for part D it can serve HTTPS with `cert.pem` and `key.pem` from
   `/data/config/tls`
@@ -40,6 +40,13 @@ x-phone-host:
     - [x] All seven steps pass.
 2. Leave the phone alone for ten minutes with the screen off.
     - [ ] The agent still answers.
+3. **Status → Let sleep**, then **Keep awake**, and look at the notification of Termux each time.
+    - [ ] "wake lock held" goes away and comes back.
+4. **Status → Turn off**, wait ten minutes with the screen off, then **Turn on**.
+    - [ ] Termux has no notification while off, and the servers that were on run again afterwards.
+5. Start a server, **Status → Stop the agent**, wait ten minutes with the screen off.
+    - [ ] The server still answers, and no agent was started, also after opening the app.
+    - [ ] **Start the agent**: the server shows as running, and **Stop** ends it.
 
 ## B. The test server
 
@@ -87,7 +94,7 @@ You need a second file with a **different build**. On the PC, `Config` must not 
     - [x] The older build runs.
 3. Import the same file once more.
     - [x] The app says that this build is already on the phone.
-4. **Images → Receive from a PC**, and run the command on the PC (see [Build an image](BUILD_IMAGE.md)).
+4. **Images → Receive from a PC**, and run the command on the PC (see [Build an image](build_image.md)).
     - [ ] The image arrives and waits for **Import**.
 
 ## F. Backup and bundle
@@ -108,6 +115,7 @@ Log in from a private browser window, so that data kept by the browser does not 
 
 ## G. Extras
 
+- [ ] In Termux, `~/<app-name>/manage.sh status` answers, and `uninstall` removes the folder.
 - [ ] **Download from a registry**: `redis:7-alpine` arrives. This proves that the agent finds servers on the internet.
 - [ ] **Add a server → Git** with a repository that has a `compose.yaml`.
 - [ ] **Start from an example → Debian web server** starts and shows its page.

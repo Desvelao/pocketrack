@@ -94,6 +94,7 @@ interface ImagesApi {
 
 /** What the setup and its test need. */
 interface SetupApi {
+    suspend fun status(): AgentStatus
     suspend fun create(manifest: String): Server
     suspend fun start(id: String): Server
     suspend fun stop(id: String): Server

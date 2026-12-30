@@ -7,6 +7,27 @@ workflow publishes the matching section as the GitHub Release notes.
 
 ## [Unreleased]
 
+### Added
+- A **Status** tab that shows the agent and everything the setup needs, with buttons to check or redo each of them,
+  and to install the agent again.
+- **Turn off** stops publishing, all servers, the agent and the wake lock until **Turn on**, which starts again the
+  servers that were on.
+- **Stop the agent** and **Start the agent** on the Status tab. Servers that are on go on running without it.
+- **Keep awake** and **Let sleep** take and release the wake lock of Termux.
+- An optional setting, **Remember "Let sleep"**: after **Let sleep**, the agent starts without the wake lock.
+- Syntax colours in the editors, for YAML, `.env`, shell, Dockerfile, JSON and configuration files.
+- `agent status` in Termux says whether the agent runs, with its version, uptime and free space.
+- A script in the folder of the app in Termux, `manage.sh`, shows the status and the log, stops everything and
+  uninstalls.
+- The user guide says how to uninstall the app, the agent and its files in Termux, and how to run udocker by hand on
+  the images of the app.
+
+### Changed
+- **Back up your servers before updating.** The files in Termux are now in a folder named after the app, not in
+  `~/phone-server-host`. The new version starts empty: it stops the servers of the old folder and leaves its files, so
+  restore your backups afterwards. The app shows no Docker images of the old folder.
+- The pages of the documentation site have lowercase addresses, such as `user_guide/`. Old links to them need updating.
+
 ## [0.1.0] - 2026-12-29
 
 First release.

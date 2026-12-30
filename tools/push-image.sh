@@ -4,7 +4,7 @@ set -eu
 file=${1:-} code=${2:-} port=17070
 [ -f "$file" ] && [ -n "$code" ] || { echo "usage: make push-image FILE=image.tar.gz CODE=<code from the app: Images, Receive from a PC>"; exit 1; }
 [ -z "${PHONE:-}" ] || { adb connect "$PHONE"; export ANDROID_SERIAL="$PHONE"; }
-adb get-state > /dev/null || { echo "adb does not see one phone. See docs/BUILD_IMAGE.md"; exit 1; }
+adb get-state > /dev/null || { echo "adb does not see one phone. See docs/build_image.md"; exit 1; }
 adb forward "tcp:$port" tcp:7070 > /dev/null
 trap 'adb forward --remove "tcp:$port" > /dev/null 2>&1 || true; rm -f "$answer" "$header"' EXIT
 answer=$(mktemp) header=$(mktemp)

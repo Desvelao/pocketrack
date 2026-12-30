@@ -39,9 +39,15 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	root := filepath.Join(home, "phone-server-host")
+	// The app decides where everything is by where it puts the program: <root>/agent/agent.
+	self, err := os.Executable()
+	if err != nil {
+		log.Fatal(err)
+	}
+	root := filepath.Dir(filepath.Dir(self))
+	address := "127.0.0.1:" + strconv.Itoa(manifest.AgentPort)
 	command := ""
-	if len(os.Args) == 2 {
+	if len(os.Args) == 2 || len(os.Args) == 3 && os.Args[1] == "stop-servers" {
 		command = os.Args[1]
 	}
 	switch command {
@@ -49,6 +55,20 @@ func main() {
 		err = serve(home, root)
 	case "stop":
 		err = stop(root)
+	case "status":
+		var code int
+		code, err = status(root, address, os.Stdout)
+		if err != nil {
+			log.Print(err)
+		}
+		os.Exit(code)
+	case "stop-servers":
+		// Also of an earlier folder, which the install script names.
+		of := root
+		if len(os.Args) == 3 {
+			of = os.Args[2]
+		}
+		err = stopServers(of, address, time.Minute)
 	case "testserver":
 		err = testServer()
 	case "cert":
@@ -59,7 +79,7 @@ func main() {
 	case "version":
 		fmt.Println(version)
 	default:
-		err = errors.New("usage: agent serve|stop|cert|testserver|version")
+		err = errors.New("usage: agent serve|stop|stop-servers [folder]|status|cert|testserver|version")
 	}
 	if err != nil {
 		log.Fatal(err)
@@ -87,6 +107,9 @@ func serve(home, root string) error {
 	lock.Truncate(0)
 	lock.WriteAt([]byte(strconv.Itoa(os.Getpid())), 0)
 
+	if err := writeManage(root); err != nil {
+		return err
+	}
 	token, err := os.ReadFile(filepath.Join(own, "token"))
 	if err != nil {
 		return err
@@ -136,7 +159,7 @@ func serve(home, root string) error {
 	if err != nil {
 		return err
 	}
-	saves := &backup.Manager{Dir: filepath.Join(root, "restore"), Home: home, Servers: sup, Images: shelf, Free: free, Now: time.Now}
+	saves := &backup.Manager{Dir: filepath.Join(root, "restore"), Root: root, Home: home, Servers: sup, Images: shelf, Free: free, Now: time.Now}
 	repos := &git.Manager{Dir: filepath.Join(root, "git"), Shell: shell, Env: env, Runtime: native, Servers: sup, Free: free}
 	if err := errors.Join(saves.Clean(), repos.Clean()); err != nil {
 		return err

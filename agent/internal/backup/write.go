@@ -71,6 +71,7 @@ type Head struct {
 type Manager struct {
 	Dir     string // for files that are being read; on the same storage as the projects
 	Home    string
+	Root    string // the folder of the agent, whose files are not those of a server
 	Servers *supervisor.Supervisor
 	Images  *images.Manager
 	Free    func() uint64
@@ -113,7 +114,7 @@ func (m *Manager) outside(text string) (string, []string, error) {
 		dir = filepath.Join(m.Home, dir[2:])
 	}
 	rel, err := filepath.Rel(m.Home, dir)
-	if err != nil || !filepath.IsLocal(rel) || rel == "." || hidden(rel) || strings.HasPrefix(rel+"/", "phone-server-host/") {
+	if err != nil || !filepath.IsLocal(rel) || rel == "." || hidden(rel) || m.own(dir) {
 		return "", nil, refuse("only folders below ~/ can be saved, and %s is not one", man.Dir)
 	}
 	var out []string
@@ -125,6 +126,12 @@ func (m *Manager) outside(text string) (string, []string, error) {
 		out = append(out, d)
 	}
 	return dir, out, nil
+}
+
+// own says whether dir is inside the folder of the agent, where the token is.
+func (m *Manager) own(dir string) bool {
+	rel, err := filepath.Rel(m.Root, dir)
+	return err == nil && filepath.IsLocal(rel)
 }
 
 func hidden(rel string) bool {

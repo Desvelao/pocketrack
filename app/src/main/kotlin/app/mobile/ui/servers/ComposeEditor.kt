@@ -22,11 +22,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import app.mobile.R
 import app.mobile.core.ComposeDraft
 import app.mobile.core.Issue
+import app.mobile.core.Language
 import app.mobile.core.Server
 import app.mobile.core.ServerForm
 import app.mobile.ui.common.IconText
 import app.mobile.ui.common.Notice
 import app.mobile.ui.common.OutlineButton
+import app.mobile.ui.common.rememberHighlighting
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.StandardCharsets
@@ -95,9 +97,10 @@ fun ComposeFields(form: ComposeForm, showErrors: Boolean, wrongField: FocusReque
     val noText = showErrors && form.compose.isBlank()
     CodeField(
         form.compose, stringResource(R.string.compose_text), 8, Modifier.focusIf(noText && !noName, wrongField), isError = noText,
+        language = Language.YAML,
     ) { onForm(form.copy(compose = it, checked = null)) }
     OutlineButton(stringResource(R.string.compose_pick_env), { pickEnv.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth(), R.drawable.ic_file)
-    CodeField(form.env, stringResource(R.string.compose_env), 3) { onForm(form.copy(env = it, checked = null)) }
+    CodeField(form.env, stringResource(R.string.compose_env), 3, language = Language.ENV) { onForm(form.copy(env = it, checked = null)) }
     Text(stringResource(R.string.compose_env_help), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     form.checked?.let { Issues(it.issues, sayOk = true) }
 }
@@ -105,9 +108,10 @@ fun ComposeFields(form: ComposeForm, showErrors: Boolean, wrongField: FocusReque
 @Composable
 fun CodeField(
     text: String, label: String, lines: Int, modifier: Modifier = Modifier, enabled: Boolean = true, isError: Boolean = false,
-    onChange: (String) -> Unit,
+    language: Language? = null, onChange: (String) -> Unit,
 ) = OutlinedTextField(
     text, onChange, modifier.fillMaxWidth(),
+    visualTransformation = rememberHighlighting(language),
     enabled = enabled,
     isError = isError,
     label = { Text(label) },
