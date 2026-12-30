@@ -7,6 +7,8 @@ workflow publishes the matching section as the GitHub Release notes.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
 ### Added
 - A **Status** tab that shows the agent and everything the setup needs, with buttons to check or redo each of them,
   and to install the agent again.
